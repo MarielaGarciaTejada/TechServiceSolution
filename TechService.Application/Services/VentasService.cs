@@ -35,6 +35,28 @@ public class VentasService(
     public async Task<bool> Insertar(VentaDto venta)
     {
         await using var contexto = await contextFactory.CreateDbContextAsync();
+
+        // 1. Traer de la base los artículos que se están vendiendo
+        var idsItems = venta.Detalles.Select(d => d.ItemId).Distinct().ToList();
+        var itemsCatalogo = await contexto.CatalogoItems
+            .Where(i => idsItems.Contains(i.ItemId))
+            .ToListAsync();
+
+        // 2. Validar stock y descontarlo (si un artículo viene repetido, se suman sus cantidades)
+        foreach (var grupo in venta.Detalles.GroupBy(d => d.ItemId))
+        {
+            var item = itemsCatalogo.FirstOrDefault(i => i.ItemId == grupo.Key)
+                ?? throw new StockInsuficienteException($"El artículo con ID {grupo.Key} no existe.");
+
+            int cantidadTotal = grupo.Sum(d => d.Cantidad);
+
+            if (item.Stock < cantidadTotal)
+                throw new StockInsuficienteException(
+                    $"Stock insuficiente de \"{item.Nombre}\": hay {item.Stock} y se piden {cantidadTotal}.");
+
+            item.Stock -= cantidadTotal;
+        }
+
         var entidad = new Venta
         {
             ClienteId = venta.ClienteId,
@@ -159,3 +181,4 @@ public class VentasService(
     }
 }
 
+public class StockInsuficienteException(string mensaje) : Exception(mensaje);

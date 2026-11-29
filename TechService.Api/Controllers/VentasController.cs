@@ -29,16 +29,23 @@ public class VentasController(VentasService ventasService, ILogger<VentasControl
 	}
 
 	[HttpPost]
-	public async Task<IActionResult> Create([FromBody] VentaDto venta)
-	{
-		if (venta.Detalles == null || venta.Detalles.Count == 0)
-			return BadRequest(new { mensaje = "La venta debe tener al menos un detalle." });
+    public async Task<IActionResult> Create([FromBody] VentaDto venta)
+    {
+        if (venta.Detalles == null || venta.Detalles.Count == 0)
+            return BadRequest(new { mensaje = "La venta debe tener al menos un detalle." });
 
-		var guardado = await ventasService.Guardar(venta);
+        try
+        {
+            var guardado = await ventasService.Guardar(venta);
 
-		if (!guardado.IsSuccess)
-			return BadRequest(new { mensaje = "No fue posible registrar la venta." });
+            if (!guardado.IsSuccess)
+                return BadRequest(new { mensaje = "No fue posible registrar la venta." });
 
-		return Ok(new { mensaje = "Venta registrada correctamente." });
-	}
+            return Ok(new { mensaje = "Venta registrada correctamente." });
+        }
+        catch (StockInsuficienteException ex)
+        {
+            return BadRequest(new { mensaje = ex.Message });
+        }
+    }
 }

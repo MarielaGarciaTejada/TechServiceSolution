@@ -1,14 +1,47 @@
 using TechService.Application.Dtos;
 using TechService.Application.Services;
+using TechService.Infrastructure.Models;
 
 namespace TechService.Application.UnitTests.Services;
 
 public class VentasServiceTests
 {
+    // Crea en la base de prueba los artículos 1 y 2 con stock suficiente.
+    // Hace falta porque Insertar ahora valida que el artículo exista y descuenta su stock.
+    private static async Task CrearArticulosAsync(TestDbContextFactory factory)
+    {
+        await using var contexto = await factory.CreateDbContextAsync();
+        contexto.CatalogoItems.AddRange(
+            new CatalogoItem
+            {
+                ItemId = 1,
+                CodigoSku = "TEST-1",
+                Nombre = "Articulo de prueba 1",
+                TipoItemId = 1,
+                TipoEquipoId = 1,
+                Precio = 500m,
+                Stock = 100,
+                StockMinimoAlerta = 1
+            },
+            new CatalogoItem
+            {
+                ItemId = 2,
+                CodigoSku = "TEST-2",
+                Nombre = "Articulo de prueba 2",
+                TipoItemId = 1,
+                TipoEquipoId = 1,
+                Precio = 500m,
+                Stock = 100,
+                StockMinimoAlerta = 1
+            });
+        await contexto.SaveChangesAsync();
+    }
+
     [Fact]
     public async Task Guardar_CuandoNoExiste_InsertaVentaConDetallesYAsignaId()
     {
         using var factory = new TestDbContextFactory();
+        await CrearArticulosAsync(factory);
         var service = new VentasService(factory);
         var dto = new VentaDto
         {
@@ -34,6 +67,7 @@ public class VentasServiceTests
     public async Task Guardar_CuandoExiste_ModificaVenta()
     {
         using var factory = new TestDbContextFactory();
+        await CrearArticulosAsync(factory);
         var service = new VentasService(factory);
         var dto = new VentaDto
         {
@@ -63,6 +97,7 @@ public class VentasServiceTests
     public async Task Buscar_ConIdExistente_RetornaVentaConSusDetalles()
     {
         using var factory = new TestDbContextFactory();
+        await CrearArticulosAsync(factory);
         var service = new VentasService(factory);
         var dto = new VentaDto
         {
@@ -101,6 +136,7 @@ public class VentasServiceTests
     public async Task GetList_ConCriterio_RetornaVentasFiltradasConDetalles()
     {
         using var factory = new TestDbContextFactory();
+        await CrearArticulosAsync(factory);
         var service = new VentasService(factory);
         await service.Guardar(new VentaDto
         {
@@ -133,6 +169,7 @@ public class VentasServiceTests
     public async Task Eliminar_ConIdExistente_EliminaVentaYDetalles()
     {
         using var factory = new TestDbContextFactory();
+        await CrearArticulosAsync(factory);
         var service = new VentasService(factory);
         var dto = new VentaDto
         {
