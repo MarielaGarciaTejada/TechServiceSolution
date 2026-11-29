@@ -1,0 +1,194 @@
+﻿@page "/dashboard"
+@using System.Net.Http.Json
+@inject HttpClient Http
+@inject SesionService Sesion
+
+<PageTitle>Dashboard</PageTitle>
+
+@if (!Sesion.EstaAutenticado)
+{
+    <div class="alert alert-warning m-4">
+        <i class="bi bi-lock-fill me-2"></i> Debes iniciar sesión para ver esta página.
+        <a class="btn btn-primary btn-sm ms-3" href="/login">Ir a login</a>
+    </div>
+}
+else
+{
+    <div class="container-fluid py-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="mb-0" style="color:#0b162c;"><i class="bi bi-speedometer2 me-2"></i>Dashboard</h3>
+            <button class="btn btn-primary" style="background:#0d6efd;" @onclick="Cargar" disabled="@cargando">
+                @if (cargando)
+                {
+                    <span class="spinner-border spinner-border-sm me-1"></span>
+                }
+                else
+                {
+                    <i class="bi bi-arrow-clockwise me-1"></i>
+                }
+                Actualizar
+            </button>
+        </div>
+
+        @if (!string.IsNullOrEmpty(error))
+        {
+            <div class="alert alert-danger">@error</div>
+        }
+
+        @* ---------- TARJETAS KPI ---------- *@
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="card text-white h-100" style="background:#0b162c;">
+                    <div class="card-body">
+                        <div class="small text-uppercase opacity-75">Órdenes activas</div>
+                        <div class="fs-2 fw-bold">@ordenesActivas</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card text-white h-100" style="background:#0d6efd;">
+                    <div class="card-body">
+                        <div class="small text-uppercase opacity-75">Reparadas</div>
+                        <div class="fs-2 fw-bold">@ordenesReparadas</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card text-white h-100" style="background:#0b162c;">
+                    <div class="card-body">
+                        <div class="small text-uppercase opacity-75">Total clientes</div>
+                        <div class="fs-2 fw-bold">@totalClientes</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card text-white h-100" style="background:#0d6efd;">
+                    <div class="card-body">
+                        <div class="small text-uppercase opacity-75">Total ventas</div>
+                        <div class="fs-2 fw-bold">RD$ @totalVentas.ToString("N2")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* ---------- ÚLTIMAS ÓRDENES ---------- *@
+        <div class="card mb-4">
+            <div class="card-header fw-bold" style="color:#0b162c;">
+                <i class="bi bi-tools me-2"></i>Últimas órdenes
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tracking</th>
+                            <th>Cliente</th>
+                            <th>Equipo</th>
+                            <th>Estado</th>
+                            <th>Ingreso</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ultimasOrdenes.Count == 0)
+                        {
+                            <tr><td colspan="5" class="text-center text-muted py-3">Sin órdenes</td></tr>
+                        }
+                        @foreach (var o in ultimasOrdenes)
+                        {
+                            <tr>
+                                <td>@o.CodigoTracking</td>
+                                <td>@o.ClienteNombre</td>
+                                <td>@o.MarcaModelo</td>
+                                <td><span class="badge bg-primary">@o.EstadoNombre</span></td>
+                                <td>@($"{o.FechaIngreso:dd/MM/yyyy}")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        @* ---------- STOCK BAJO ---------- *@
+        <div class="card">
+            <div class="card-header fw-bold text-danger">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>Alertas de stock bajo
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>SKU</th>
+                            <th>Artículo</th>
+                            <th class="text-end">Stock</th>
+                            <th class="text-end">Mínimo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (stockBajo.Count == 0)
+                        {
+                            <tr><td colspan="4" class="text-center text-muted py-3">Sin alertas</td></tr>
+                        }
+                        @foreach (var i in stockBajo)
+                        {
+                            <tr>
+                                <td>@i.CodigoSku</td>
+                                <td>@i.Nombre</td>
+                                <td class="text-end text-danger fw-bold">@i.Stock</td>
+                                <td class="text-end">@i.StockMinimoAlerta</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private bool cargando;
+    private string? error;
+
+    private int ordenesActivas;
+    private int ordenesReparadas;
+    private int totalClientes;
+    private decimal totalVentas;
+    private List<OrdenDto> ultimasOrdenes = new();
+    private List<CatalogoItemDto> stockBajo = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Sesion.EstaAutenticado)
+            await Cargar();
+    }
+
+    private async Task Cargar()
+    {
+        cargando = true;
+        error = null;
+        try
+        {
+            // Cada llamada va aparte: si una falla, las otras tarjetas igual se llenan.
+            var ordenes = await Http.GetFromJsonAsync<List<OrdenDto>>("api/ordenesreparacion") ?? new();
+            ordenesActivas = ordenes.Count(o =>
+                !string.Equals(o.EstadoNombre, "Entregado", StringComparison.OrdinalIgnoreCase));
+            ordenesReparadas = ordenes.Count(o =>
+                string.Equals(o.EstadoNombre, "Reparado", StringComparison.OrdinalIgnoreCase));
+            ultimasOrdenes = ordenes.OrderByDescending(o => o.FechaIngreso).Take(10).ToList();
+
+            var clientes = await Http.GetFromJsonAsync<List<ClienteDto>>("api/clientes") ?? new();
+            totalClientes = clientes.Count;
+
+            var ventas = await Http.GetFromJsonAsync<List<VentaDto>>("api/ventas") ?? new();
+            totalVentas = ventas.Sum(v => v.TotalVenta);
+
+            stockBajo = await Http.GetFromJsonAsync<List<CatalogoItemDto>>("api/catalogo/stock-bajo") ?? new();
+        }
+        catch (Exception ex)
+        {
+            error = "No se pudieron cargar los datos: " + ex.Message;
+        }
+        finally
+        {
+            cargando = false;
+        }
+    }
+}

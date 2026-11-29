@@ -1,0 +1,314 @@
+﻿@page "/ventas"
+@using System.Net.Http.Json
+@inject HttpClient Http
+@inject SesionService Sesion
+
+<PageTitle>Punto de Venta</PageTitle>
+
+@if (!Sesion.EstaAutenticado)
+{
+    <div class="alert alert-warning m-4">
+        <i class="bi bi-lock-fill me-2"></i> Debes iniciar sesión para ver esta página.
+        <a class="btn btn-primary btn-sm ms-3" href="/login">Ir a login</a>
+    </div>
+}
+else
+{
+    <div class="container-fluid py-3">
+        <h3 class="mb-3" style="color:#0b162c;"><i class="bi bi-cart-check-fill me-2"></i>Punto de Venta</h3>
+
+        @if (!string.IsNullOrEmpty(error))
+        {
+            <div class="alert alert-danger">@error</div>
+        }
+        @if (!string.IsNullOrEmpty(mensaje))
+        {
+            <div class="alert alert-success">@mensaje</div>
+        }
+
+        <div class="row g-3">
+            @* ---------- IZQUIERDA: cliente, artículo y carrito ---------- *@
+            <div class="col-lg-8">
+                <div class="card mb-3">
+                    <div class="card-header fw-bold" style="color:#0b162c;">Cliente y artículo</div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Cliente</label>
+                            <select class="form-select" @bind="clienteId">
+                                <option value="">Consumidor final (sin cliente)</option>
+                                @foreach (var c in clientes)
+                                {
+                                    <option value="@c.ClienteId">@c.Nombre</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="row g-2 align-items-end">
+                            <div class="col-md-7">
+                                <label class="form-label">Artículo (solo con stock)</label>
+                                <select class="form-select" @bind="itemSeleccionadoId">
+                                    <option value="0">Selecciona un artículo...</option>
+                                    @foreach (var i in catalogo.Where(x => x.Stock > 0))
+                                    {
+                                        <option value="@i.ItemId">@i.CodigoSku - @i.Nombre (Stock: @i.Stock) - RD$ @i.Precio.ToString("N2")</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">Cantidad</label>
+                                <input type="number" min="1" class="form-control" @bind="cantidadAgregar" />
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-primary w-100" style="background:#0d6efd;" @onclick="AgregarAlCarrito">
+                                    <i class="bi bi-plus-lg me-1"></i>Agregar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header fw-bold" style="color:#0b162c;">Carrito</div>
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Artículo</th>
+                                    <th class="text-end">Precio</th>
+                                    <th class="text-center">Cantidad</th>
+                                    <th class="text-end">Subtotal</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (carrito.Count == 0)
+                                {
+                                    <tr><td colspan="5" class="text-center text-muted py-3">El carrito está vacío</td></tr>
+                                }
+                                @foreach (var l in carrito)
+                                {
+                                    <tr>
+                                        <td>@l.Item.CodigoSku - @l.Item.Nombre</td>
+                                        <td class="text-end">@l.Item.Precio.ToString("N2")</td>
+                                        <td class="text-center">
+                                            <button class="btn btn-sm btn-outline-secondary" @onclick="() => Restar(l)"><i class="bi bi-dash"></i></button>
+                                            <span class="mx-2">@l.Cantidad</span>
+                                            <button class="btn btn-sm btn-outline-secondary" @onclick="() => Sumar(l)"><i class="bi bi-plus"></i></button>
+                                        </td>
+                                        <td class="text-end">@((l.Cantidad * l.Item.Precio).ToString("N2"))</td>
+                                        <td class="text-end">
+                                            <button class="btn btn-sm btn-outline-danger" @onclick="() => Quitar(l)"><i class="bi bi-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            @* ---------- DERECHA: totales y cobro ---------- *@
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header text-white fw-bold" style="background:#0b162c;">Resumen</div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between"><span>Subtotal</span><span>RD$ @Subtotal.ToString("N2")</span></div>
+                        <div class="d-flex justify-content-between"><span>ITBIS (18%)</span><span>RD$ @Itbis.ToString("N2")</span></div>
+                        <hr />
+                        <div class="d-flex justify-content-between fs-5 fw-bold"><span>Total</span><span>RD$ @Total.ToString("N2")</span></div>
+
+                        <div class="mt-3">
+                            <label class="form-label">Método de pago</label>
+                            <select class="form-select" @bind="metodoPagoId">
+                                <option value="1">Efectivo</option>
+                                <option value="2">Tarjeta</option>
+                                <option value="3">Transferencia</option>
+                            </select>
+                        </div>
+
+                        @if (metodoPagoId == 1)
+                        {
+                            <div class="mt-3">
+                                <label class="form-label">Monto recibido</label>
+                                <input type="number" step="0.01" min="0" class="form-control" @bind="montoRecibido" @bind:event="oninput" />
+                                <div class="d-flex justify-content-between mt-2">
+                                    <span>Devuelta</span>
+                                    <span class="fw-bold @(Devuelta < 0 ? "text-danger" : "text-success")">RD$ @Devuelta.ToString("N2")</span>
+                                </div>
+                            </div>
+                        }
+
+                        <button class="btn btn-success w-100 mt-3" @onclick="Cobrar" disabled="@(procesando || carrito.Count == 0)">
+                            @if (procesando)
+                            {
+                                <span class="spinner-border spinner-border-sm me-1"></span>
+                            }
+                            else
+                            {
+                                <i class="bi bi-check-circle me-1"></i>
+                            }
+                            Cobrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private class LineaCarrito
+    {
+        public CatalogoItemDto Item { get; set; } = default!;
+        public int Cantidad { get; set; }
+    }
+
+    private List<ClienteDto> clientes = new();
+    private List<CatalogoItemDto> catalogo = new();
+    private List<LineaCarrito> carrito = new();
+
+    private int? clienteId;
+    private int itemSeleccionadoId;
+    private int cantidadAgregar = 1;
+    private int metodoPagoId = 1;          // 1=Efectivo, 2=Tarjeta, 3=Transferencia
+    private decimal montoRecibido;
+    private bool procesando;
+    private string? error;
+    private string? mensaje;
+
+    // Subtotal = suma de líneas, ITBIS = 18% del subtotal, Total = Subtotal + ITBIS
+    private decimal Subtotal => carrito.Sum(l => l.Cantidad * l.Item.Precio);
+    private decimal Itbis => Math.Round(Subtotal * 0.18m, 2);
+    private decimal Total => Subtotal + Itbis;
+    private decimal Devuelta => montoRecibido - Total;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Sesion.EstaAutenticado) return;
+        try
+        {
+            clientes = await Http.GetFromJsonAsync<List<ClienteDto>>("api/clientes") ?? new();
+            await CargarCatalogo();
+        }
+        catch (Exception ex)
+        {
+            error = "No se pudieron cargar los datos: " + ex.Message;
+        }
+    }
+
+    private async Task CargarCatalogo()
+    {
+        catalogo = await Http.GetFromJsonAsync<List<CatalogoItemDto>>("api/catalogo") ?? new();
+    }
+
+    private void AgregarAlCarrito()
+    {
+        error = null;
+        mensaje = null;
+
+        var item = catalogo.FirstOrDefault(i => i.ItemId == itemSeleccionadoId);
+        if (item is null) { error = "Selecciona un artículo."; return; }
+        if (cantidadAgregar < 1) { error = "La cantidad debe ser al menos 1."; return; }
+
+        var linea = carrito.FirstOrDefault(l => l.Item.ItemId == item.ItemId);
+        int nuevaCantidad = (linea?.Cantidad ?? 0) + cantidadAgregar;
+
+        if (nuevaCantidad > item.Stock)
+        {
+            error = $"Stock insuficiente de \"{item.Nombre}\": solo hay {item.Stock}.";
+            return;
+        }
+
+        if (linea is null)
+            carrito.Add(new LineaCarrito { Item = item, Cantidad = cantidadAgregar });
+        else
+            linea.Cantidad = nuevaCantidad;
+
+        itemSeleccionadoId = 0;
+        cantidadAgregar = 1;
+    }
+
+    private void Sumar(LineaCarrito l)
+    {
+        error = null;
+        if (l.Cantidad + 1 > l.Item.Stock)
+        {
+            error = $"Stock insuficiente de \"{l.Item.Nombre}\": solo hay {l.Item.Stock}.";
+            return;
+        }
+        l.Cantidad++;
+    }
+
+    private void Restar(LineaCarrito l)
+    {
+        error = null;
+        if (l.Cantidad > 1) l.Cantidad--;
+        else carrito.Remove(l);
+    }
+
+    private void Quitar(LineaCarrito l)
+    {
+        error = null;
+        carrito.Remove(l);
+    }
+
+    private async Task Cobrar()
+    {
+        error = null;
+        mensaje = null;
+
+        if (carrito.Count == 0) { error = "Agrega al menos un artículo."; return; }
+        if (metodoPagoId == 1 && montoRecibido < Total)
+        {
+            error = "El monto recibido es menor al total.";
+            return;
+        }
+
+        procesando = true;
+        try
+        {
+            // VentaDto PLANO con Detalles (no envuelto en { Venta, Detalles })
+            var venta = new VentaDto
+            {
+                ClienteId = clienteId,
+                ClienteNombre = clienteId is null ? null : clientes.FirstOrDefault(c => c.ClienteId == clienteId)?.Nombre,
+                MetodoPagoId = metodoPagoId,
+                MetodoPagoNombre = metodoPagoId switch { 1 => "Efectivo", 2 => "Tarjeta", 3 => "Transferencia", _ => "" },
+                Subtotal = Subtotal,
+                Itbis = Itbis,
+                TotalVenta = Total,
+                Detalles = carrito.Select(l => new DetalleVentaDto
+                {
+                    ItemId = l.Item.ItemId,
+                    Cantidad = l.Cantidad,
+                    PrecioUnitario = l.Item.Precio
+                }).ToList()
+            };
+
+            var resp = await Http.PostAsJsonAsync("api/ventas", venta);
+
+            if (!resp.IsSuccessStatusCode)
+            {
+                string detalle = await resp.Content.ReadAsStringAsync();
+                error = $"La API respondió {(int)resp.StatusCode}. {detalle}";
+                return;
+            }
+
+            mensaje = metodoPagoId == 1
+                ? $"Venta registrada. Devuelta: RD$ {Devuelta:N2}"
+                : "Venta registrada correctamente.";
+
+            carrito.Clear();
+            montoRecibido = 0;
+            clienteId = null;
+            await CargarCatalogo();   // el stock cambió
+        }
+        catch (Exception ex)
+        {
+            error = "Error al registrar la venta: " + ex.Message;
+        }
+        finally
+        {
+            procesando = false;
+        }
+    }
+}
