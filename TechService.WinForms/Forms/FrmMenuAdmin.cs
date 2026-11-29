@@ -123,10 +123,11 @@ namespace TechService.WinForms.Forms
             SetButtonColors(btnVentas, ColorInactivo);
             SetButtonColors(btnClientes, ColorInactivo);
             SetButtonColors(btnTecnicos, ColorInactivo);
-            SetButtonColors(btnUsuariosRoles, ColorInactivo);
-            SetButtonColors(btnHistorial, ColorInactivo);
-            SetButtonColors(btnEntregasGarantia, ColorInactivo);
             SetButtonColors(btnOrdenRepuestos, ColorInactivo);
+            SetButtonColors(btnEntregasGarantia, ColorInactivo);
+            SetButtonColors(btnHistorial, ColorInactivo);
+            SetButtonColors(btnHistorialVentas, ColorInactivo);
+            SetButtonColors(btnUsuariosRoles, ColorInactivo);
         }
 
         private void btnRecepcion_Click(object sender, EventArgs e)
@@ -138,10 +139,11 @@ namespace TechService.WinForms.Forms
             SetButtonColors(btnVentas, ColorInactivo);
             SetButtonColors(btnClientes, ColorInactivo);
             SetButtonColors(btnTecnicos, ColorInactivo);
-            SetButtonColors(btnUsuariosRoles, ColorInactivo);
-            SetButtonColors(btnHistorial, ColorInactivo);
-            SetButtonColors(btnEntregasGarantia, ColorInactivo);
             SetButtonColors(btnOrdenRepuestos, ColorInactivo);
+            SetButtonColors(btnEntregasGarantia, ColorInactivo);
+            SetButtonColors(btnHistorial, ColorInactivo);
+            SetButtonColors(btnHistorialVentas, ColorInactivo);
+            SetButtonColors(btnUsuariosRoles, ColorInactivo);
         }
 
         private void btnVentas_Click(object sender, EventArgs e)
@@ -153,10 +155,11 @@ namespace TechService.WinForms.Forms
             SetButtonColors(btnRecepcion, ColorInactivo);
             SetButtonColors(btnClientes, ColorInactivo);
             SetButtonColors(btnTecnicos, ColorInactivo);
-            SetButtonColors(btnUsuariosRoles, ColorInactivo);
-            SetButtonColors(btnHistorial, ColorInactivo);
-            SetButtonColors(btnEntregasGarantia, ColorInactivo);
             SetButtonColors(btnOrdenRepuestos, ColorInactivo);
+            SetButtonColors(btnEntregasGarantia, ColorInactivo);
+            SetButtonColors(btnHistorial, ColorInactivo);
+            SetButtonColors(btnHistorialVentas, ColorInactivo);
+            SetButtonColors(btnUsuariosRoles, ColorInactivo);
         }
 
         private void btnClientes_Click(object sender, EventArgs e)
@@ -168,14 +171,15 @@ namespace TechService.WinForms.Forms
             SetButtonColors(btnRecepcion, ColorInactivo);
             SetButtonColors(btnVentas, ColorInactivo);
             SetButtonColors(btnTecnicos, ColorInactivo);
-            SetButtonColors(btnUsuariosRoles, ColorInactivo);
-            SetButtonColors(btnHistorial, ColorInactivo);
-            SetButtonColors(btnEntregasGarantia, ColorInactivo);
             SetButtonColors(btnOrdenRepuestos, ColorInactivo);
+            SetButtonColors(btnEntregasGarantia, ColorInactivo);
+            SetButtonColors(btnHistorial, ColorInactivo);
+            SetButtonColors(btnHistorialVentas, ColorInactivo);
+            SetButtonColors(btnUsuariosRoles, ColorInactivo);
         }
 
         private void lblTime_Click(object sender, EventArgs e)
-        {}
+        { }
 
         private void btnTecnicos_Click(object sender, EventArgs e)
         {
@@ -186,10 +190,11 @@ namespace TechService.WinForms.Forms
             SetButtonColors(btnRecepcion, ColorInactivo);
             SetButtonColors(btnVentas, ColorInactivo);
             SetButtonColors(btnClientes, ColorInactivo);
-            SetButtonColors(btnUsuariosRoles, ColorInactivo);
-            SetButtonColors(btnHistorial, ColorInactivo);
-            SetButtonColors(btnEntregasGarantia, ColorInactivo);
             SetButtonColors(btnOrdenRepuestos, ColorInactivo);
+            SetButtonColors(btnEntregasGarantia, ColorInactivo);
+            SetButtonColors(btnHistorial, ColorInactivo);
+            SetButtonColors(btnHistorialVentas, ColorInactivo);
+            SetButtonColors(btnUsuariosRoles, ColorInactivo);
         }
 
         private void btnUsuariosRoles_Click(object sender, EventArgs e)
@@ -202,9 +207,10 @@ namespace TechService.WinForms.Forms
             SetButtonColors(btnVentas, ColorInactivo);
             SetButtonColors(btnClientes, ColorInactivo);
             SetButtonColors(btnTecnicos, ColorInactivo);
-            SetButtonColors(btnHistorial, ColorInactivo);
-            SetButtonColors(btnEntregasGarantia, ColorInactivo);
             SetButtonColors(btnOrdenRepuestos, ColorInactivo);
+            SetButtonColors(btnEntregasGarantia, ColorInactivo);
+            SetButtonColors(btnHistorial, ColorInactivo);
+            SetButtonColors(btnHistorialVentas, ColorInactivo);
         }
 
         private void btnHistorial_Click(object sender, EventArgs e)
@@ -217,9 +223,11 @@ namespace TechService.WinForms.Forms
             SetButtonColors(btnVentas, ColorInactivo);
             SetButtonColors(btnClientes, ColorInactivo);
             SetButtonColors(btnTecnicos, ColorInactivo);
-            SetButtonColors(btnUsuariosRoles, ColorInactivo);
-            SetButtonColors(btnEntregasGarantia, ColorInactivo);
             SetButtonColors(btnOrdenRepuestos, ColorInactivo);
+            SetButtonColors(btnEntregasGarantia, ColorInactivo);
+            SetButtonColors(btnHistorialVentas, ColorInactivo);
+            SetButtonColors(btnUsuariosRoles, ColorInactivo);
+
         }
 
         private void btnSalir_Click(object sender, EventArgs e)
@@ -236,9 +244,10 @@ namespace TechService.WinForms.Forms
             SetButtonColors(btnVentas, ColorInactivo);
             SetButtonColors(btnClientes, ColorInactivo);
             SetButtonColors(btnTecnicos, ColorInactivo);
-            SetButtonColors(btnUsuariosRoles, ColorInactivo);
-            SetButtonColors(btnHistorial, ColorInactivo);
             SetButtonColors(btnOrdenRepuestos, ColorInactivo);
+            SetButtonColors(btnHistorial, ColorInactivo);
+            SetButtonColors(btnHistorialVentas, ColorInactivo);
+            SetButtonColors(btnUsuariosRoles, ColorInactivo);
         }
 
         private void btnOrdenRepuestos_Click(object sender, EventArgs e)
@@ -250,9 +259,32 @@ namespace TechService.WinForms.Forms
             SetButtonColors(btnVentas, ColorInactivo);
             SetButtonColors(btnClientes, ColorInactivo);
             SetButtonColors(btnTecnicos, ColorInactivo);
-            SetButtonColors(btnUsuariosRoles, ColorInactivo);
-            SetButtonColors(btnHistorial, ColorInactivo);
             SetButtonColors(btnEntregasGarantia, ColorInactivo);
+            SetButtonColors(btnHistorial, ColorInactivo);
+            SetButtonColors(btnHistorialVentas, ColorInactivo);
+            SetButtonColors(btnUsuariosRoles, ColorInactivo);
         }
+
+        private void btnHistorialVentas_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new FrmHistorialVentas());
+            SetButtonColors(btnHistorialVentas, ColorActivo);
+            SetButtonColors(btnDashboard, ColorInactivo);
+            SetButtonColors(btnRecepcion, ColorInactivo);
+            SetButtonColors(btnVentas, ColorInactivo);
+            SetButtonColors(btnClientes, ColorInactivo);
+            SetButtonColors(btnTecnicos, ColorInactivo);
+            SetButtonColors(btnOrdenRepuestos, ColorInactivo);
+            SetButtonColors(btnEntregasGarantia, ColorInactivo);
+            SetButtonColors(btnHistorial, ColorInactivo);
+            SetButtonColors(btnUsuariosRoles, ColorInactivo);
+        }
+
+        private void pnlContenedorCentral_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        
     }
 }

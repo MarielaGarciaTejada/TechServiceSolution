@@ -60,6 +60,7 @@ namespace TechService.WinForms.Forms
             lblRole2 = new Label();
             lblNomUsuario1 = new Label();
             timer1 = new System.Windows.Forms.Timer(components);
+            btnHistorialVentas = new Button();
             pnlBarraTituloSup.SuspendLayout();
             pnlMenu.SuspendLayout();
             pnlLogo.SuspendLayout();
@@ -142,11 +143,12 @@ namespace TechService.WinForms.Forms
             // pnlMenu
             // 
             pnlMenu.BackColor = Color.FromArgb(15, 23, 42);
-            pnlMenu.Controls.Add(btnOrdenRepuestos);
-            pnlMenu.Controls.Add(btnEntregasGarantia);
-            pnlMenu.Controls.Add(btnHistorial);
-            pnlMenu.Controls.Add(btnSalir);
             pnlMenu.Controls.Add(btnUsuariosRoles);
+            pnlMenu.Controls.Add(btnHistorialVentas);
+            pnlMenu.Controls.Add(btnHistorial);
+            pnlMenu.Controls.Add(btnEntregasGarantia);
+            pnlMenu.Controls.Add(btnOrdenRepuestos);
+            pnlMenu.Controls.Add(btnSalir);
             pnlMenu.Controls.Add(btnTecnicos);
             pnlMenu.Controls.Add(btnClientes);
             pnlMenu.Controls.Add(btnVentas);
@@ -174,7 +176,7 @@ namespace TechService.WinForms.Forms
             btnOrdenRepuestos.ForeColor = Color.White;
             btnOrdenRepuestos.Image = Properties.Resources.OrdenRepuestos;
             btnOrdenRepuestos.ImageAlign = ContentAlignment.MiddleLeft;
-            btnOrdenRepuestos.Location = new Point(0, 393);
+            btnOrdenRepuestos.Location = new Point(0, 282);
             btnOrdenRepuestos.Name = "btnOrdenRepuestos";
             btnOrdenRepuestos.Size = new Size(173, 37);
             btnOrdenRepuestos.TabIndex = 12;
@@ -197,7 +199,7 @@ namespace TechService.WinForms.Forms
             btnEntregasGarantia.ForeColor = Color.White;
             btnEntregasGarantia.Image = Properties.Resources.EntregasGarantia;
             btnEntregasGarantia.ImageAlign = ContentAlignment.MiddleLeft;
-            btnEntregasGarantia.Location = new Point(0, 356);
+            btnEntregasGarantia.Location = new Point(0, 319);
             btnEntregasGarantia.Name = "btnEntregasGarantia";
             btnEntregasGarantia.Size = new Size(173, 37);
             btnEntregasGarantia.TabIndex = 11;
@@ -220,7 +222,7 @@ namespace TechService.WinForms.Forms
             btnHistorial.ForeColor = Color.White;
             btnHistorial.Image = Properties.Resources.Historial;
             btnHistorial.ImageAlign = ContentAlignment.MiddleLeft;
-            btnHistorial.Location = new Point(0, 319);
+            btnHistorial.Location = new Point(0, 356);
             btnHistorial.Name = "btnHistorial";
             btnHistorial.Size = new Size(173, 37);
             btnHistorial.TabIndex = 6;
@@ -267,7 +269,7 @@ namespace TechService.WinForms.Forms
             btnUsuariosRoles.ForeColor = Color.White;
             btnUsuariosRoles.Image = Properties.Resources.UsuarioRol;
             btnUsuariosRoles.ImageAlign = ContentAlignment.MiddleLeft;
-            btnUsuariosRoles.Location = new Point(0, 282);
+            btnUsuariosRoles.Location = new Point(0, 430);
             btnUsuariosRoles.Name = "btnUsuariosRoles";
             btnUsuariosRoles.Size = new Size(173, 37);
             btnUsuariosRoles.TabIndex = 7;
@@ -420,6 +422,7 @@ namespace TechService.WinForms.Forms
             pnlContenedorCentral.Name = "pnlContenedorCentral";
             pnlContenedorCentral.Size = new Size(1027, 660);
             pnlContenedorCentral.TabIndex = 4;
+            pnlContenedorCentral.Paint += pnlContenedorCentral_Paint;
             // 
             // pnlBarraEstadoUsuario
             // 
@@ -559,6 +562,29 @@ namespace TechService.WinForms.Forms
             lblNomUsuario1.TabIndex = 4;
             lblNomUsuario1.Text = "Nombre Usuario:";
             // 
+            // btnHistorialVentas
+            // 
+            btnHistorialVentas.BackColor = Color.FromArgb(15, 23, 42);
+            btnHistorialVentas.BackgroundImageLayout = ImageLayout.Center;
+            btnHistorialVentas.Cursor = Cursors.Hand;
+            btnHistorialVentas.Dock = DockStyle.Top;
+            btnHistorialVentas.FlatAppearance.BorderSize = 0;
+            btnHistorialVentas.FlatAppearance.MouseDownBackColor = Color.FromArgb(5, 8, 100);
+            btnHistorialVentas.FlatAppearance.MouseOverBackColor = Color.FromArgb(3, 6, 39);
+            btnHistorialVentas.FlatStyle = FlatStyle.Flat;
+            btnHistorialVentas.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnHistorialVentas.ForeColor = Color.White;
+            btnHistorialVentas.Image = Properties.Resources.Historial;
+            btnHistorialVentas.ImageAlign = ContentAlignment.MiddleLeft;
+            btnHistorialVentas.Location = new Point(0, 393);
+            btnHistorialVentas.Name = "btnHistorialVentas";
+            btnHistorialVentas.Size = new Size(173, 37);
+            btnHistorialVentas.TabIndex = 13;
+            btnHistorialVentas.Text = "Historial Ventas";
+            btnHistorialVentas.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnHistorialVentas.UseVisualStyleBackColor = false;
+            btnHistorialVentas.Click += btnHistorialVentas_Click;
+            // 
             // FrmMenuAdmin
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -619,5 +645,6 @@ namespace TechService.WinForms.Forms
         private Button btnHistorial;
         private Button btnOrdenRepuestos;
         private Button btnEntregasGarantia;
+        private Button btnHistorialVentas;
     }
 }
