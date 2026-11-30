@@ -28,7 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle headerCellStyle = new DataGridViewCellStyle();
+            DataGridViewCellStyle alternatingRowStyle = new DataGridViewCellStyle();
+            DataGridViewCellStyle defaultCellStyle = new DataGridViewCellStyle();
             pnlSuperior = new Panel();
+            pbxIcono = new PictureBox();
             btnCerrar = new Button();
             lblTitulo = new Label();
             lblOrden = new Label();
@@ -44,6 +48,7 @@
             lblCantidad = new Label();
             nudCantidad = new NumericUpDown();
             pnlSuperior.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pbxIcono).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvRepuestos).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudCantidad).BeginInit();
             SuspendLayout();
@@ -53,141 +58,222 @@
             pnlSuperior.BackColor = Color.FromArgb(5, 8, 100);
             pnlSuperior.Controls.Add(btnCerrar);
             pnlSuperior.Controls.Add(lblTitulo);
+            pnlSuperior.Controls.Add(pbxIcono);
             pnlSuperior.Dock = DockStyle.Top;
             pnlSuperior.Location = new Point(0, 0);
             pnlSuperior.Name = "pnlSuperior";
-            pnlSuperior.Size = new Size(807, 55);
+            pnlSuperior.Size = new Size(807, 34);
             pnlSuperior.TabIndex = 0;
+            // 
+            // pbxIcono
+            // 
+            pbxIcono.Image = Properties.Resources.OrdenRepuestos;
+            pbxIcono.Location = new Point(8, 3);
+            pbxIcono.Name = "pbxIcono";
+            pbxIcono.Size = new Size(28, 28);
+            pbxIcono.SizeMode = PictureBoxSizeMode.Zoom;
+            pbxIcono.TabIndex = 0;
+            pbxIcono.TabStop = false;
             // 
             // btnCerrar
             // 
+            btnCerrar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnCerrar.BackColor = Color.FromArgb(5, 8, 100);
+            btnCerrar.Cursor = Cursors.Hand;
+            btnCerrar.FlatAppearance.BorderSize = 0;
             btnCerrar.FlatStyle = FlatStyle.Flat;
-            btnCerrar.ForeColor = Color.White;
-            btnCerrar.Location = new Point(763, 8);
+            btnCerrar.Image = Properties.Resources.Cancelar;
+            btnCerrar.Location = new Point(773, 2);
             btnCerrar.Name = "btnCerrar";
-            btnCerrar.Size = new Size(35, 35);
+            btnCerrar.Size = new Size(30, 30);
             btnCerrar.TabIndex = 10;
-            btnCerrar.Text = "X";
-            btnCerrar.UseVisualStyleBackColor = true;
+            btnCerrar.UseVisualStyleBackColor = false;
             // 
             // lblTitulo
             // 
             lblTitulo.AutoSize = true;
-            lblTitulo.Font = new Font("Microsoft Sans Serif", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitulo.BackColor = Color.FromArgb(5, 8, 100);
+            lblTitulo.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitulo.ForeColor = Color.White;
-            lblTitulo.Location = new Point(222, 19);
+            lblTitulo.Location = new Point(42, 6);
             lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(318, 24);
+            lblTitulo.Size = new Size(256, 21);
             lblTitulo.TabIndex = 1;
             lblTitulo.Text = "Gestión de Repuestos por Orden";
             // 
             // lblOrden
             // 
             lblOrden.AutoSize = true;
+            lblOrden.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblOrden.ForeColor = Color.Black;
             lblOrden.Location = new Point(20, 75);
             lblOrden.Name = "lblOrden";
-            lblOrden.Size = new Size(104, 15);
+            lblOrden.Size = new Size(109, 15);
             lblOrden.TabIndex = 1;
             lblOrden.Text = "Seleccionar orden:";
             // 
             // cboOrdenes
             // 
+            cboOrdenes.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             cboOrdenes.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboOrdenes.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cboOrdenes.FormattingEnabled = true;
-            cboOrdenes.Location = new Point(150, 72);
+            cboOrdenes.Location = new Point(150, 71);
             cboOrdenes.Name = "cboOrdenes";
-            cboOrdenes.Size = new Size(350, 23);
+            cboOrdenes.Size = new Size(350, 24);
             cboOrdenes.TabIndex = 2;
             cboOrdenes.SelectedIndexChanged += cboOrdenes_SelectedIndexChanged;
             // 
             // dgvRepuestos
             // 
+            dgvRepuestos.AllowUserToAddRows = false;
+            dgvRepuestos.AllowUserToDeleteRows = false;
+            alternatingRowStyle.BackColor = Color.FromArgb(248, 250, 252);
+            dgvRepuestos.AlternatingRowsDefaultCellStyle = alternatingRowStyle;
+            dgvRepuestos.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvRepuestos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvRepuestos.BackgroundColor = Color.White;
+            dgvRepuestos.BorderStyle = BorderStyle.None;
+            headerCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            headerCellStyle.BackColor = Color.FromArgb(15, 23, 42);
+            headerCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            headerCellStyle.ForeColor = Color.White;
+            dgvRepuestos.ColumnHeadersDefaultCellStyle = headerCellStyle;
             dgvRepuestos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            defaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            defaultCellStyle.BackColor = Color.White;
+            defaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            defaultCellStyle.ForeColor = Color.FromArgb(15, 23, 42);
+            defaultCellStyle.SelectionBackColor = SystemColors.Highlight;
+            defaultCellStyle.SelectionForeColor = SystemColors.HighlightText;
+            dgvRepuestos.DefaultCellStyle = defaultCellStyle;
+            dgvRepuestos.EnableHeadersVisualStyles = false;
+            dgvRepuestos.GridColor = Color.FromArgb(226, 232, 240);
             dgvRepuestos.Location = new Point(20, 116);
+            dgvRepuestos.MultiSelect = false;
             dgvRepuestos.Name = "dgvRepuestos";
+            dgvRepuestos.ReadOnly = true;
+            dgvRepuestos.RowHeadersVisible = false;
+            dgvRepuestos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvRepuestos.Size = new Size(760, 250);
             dgvRepuestos.TabIndex = 3;
             dgvRepuestos.CellContentClick += dgvRepuestos_CellContentClick;
             // 
             // btnAgregar
             // 
+            btnAgregar.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnAgregar.BackColor = Color.FromArgb(13, 110, 253);
+            btnAgregar.Cursor = Cursors.Hand;
+            btnAgregar.FlatAppearance.BorderSize = 0;
+            btnAgregar.FlatStyle = FlatStyle.Flat;
+            btnAgregar.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAgregar.ForeColor = Color.White;
             btnAgregar.Location = new Point(20, 390);
             btnAgregar.Name = "btnAgregar";
-            btnAgregar.Size = new Size(130, 35);
+            btnAgregar.Size = new Size(135, 32);
             btnAgregar.TabIndex = 4;
             btnAgregar.Text = "Agregar repuesto";
-            btnAgregar.UseVisualStyleBackColor = true;
+            btnAgregar.UseVisualStyleBackColor = false;
             // 
             // btnEditar
             // 
+            btnEditar.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnEditar.BackColor = Color.Gold;
+            btnEditar.Cursor = Cursors.Hand;
+            btnEditar.FlatAppearance.BorderSize = 0;
+            btnEditar.FlatStyle = FlatStyle.Flat;
+            btnEditar.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnEditar.ForeColor = Color.White;
             btnEditar.Location = new Point(197, 390);
             btnEditar.Name = "btnEditar";
-            btnEditar.Size = new Size(130, 35);
+            btnEditar.Size = new Size(135, 32);
             btnEditar.TabIndex = 5;
             btnEditar.Text = "Editar repuesto";
-            btnEditar.UseVisualStyleBackColor = true;
+            btnEditar.UseVisualStyleBackColor = false;
             // 
             // btnEliminar
             // 
+            btnEliminar.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnEliminar.BackColor = Color.Red;
+            btnEliminar.Cursor = Cursors.Hand;
+            btnEliminar.FlatAppearance.BorderSize = 0;
+            btnEliminar.FlatStyle = FlatStyle.Flat;
+            btnEliminar.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnEliminar.ForeColor = Color.White;
             btnEliminar.Location = new Point(379, 390);
             btnEliminar.Name = "btnEliminar";
-            btnEliminar.Size = new Size(130, 35);
+            btnEliminar.Size = new Size(135, 32);
             btnEliminar.TabIndex = 8;
-            btnEliminar.Text = "Eliminar ";
-            btnEliminar.UseVisualStyleBackColor = true;
+            btnEliminar.Text = "Eliminar";
+            btnEliminar.UseVisualStyleBackColor = false;
             // 
             // cboEstadoAprobacion
             // 
+            cboEstadoAprobacion.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             cboEstadoAprobacion.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboEstadoAprobacion.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cboEstadoAprobacion.FormattingEnabled = true;
             cboEstadoAprobacion.Location = new Point(20, 449);
             cboEstadoAprobacion.Name = "cboEstadoAprobacion";
-            cboEstadoAprobacion.Size = new Size(220, 23);
+            cboEstadoAprobacion.Size = new Size(220, 24);
             cboEstadoAprobacion.TabIndex = 9;
             cboEstadoAprobacion.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
             // lblEstado
             // 
+            lblEstado.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblEstado.AutoSize = true;
+            lblEstado.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblEstado.ForeColor = Color.Black;
             lblEstado.Location = new Point(20, 430);
             lblEstado.Name = "lblEstado";
-            lblEstado.Size = new Size(45, 15);
+            lblEstado.Size = new Size(46, 15);
             lblEstado.TabIndex = 10;
             lblEstado.Text = "Estado:";
             // 
             // lblArticulo
             // 
+            lblArticulo.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblArticulo.AutoSize = true;
+            lblArticulo.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblArticulo.ForeColor = Color.Black;
             lblArticulo.Location = new Point(270, 430);
             lblArticulo.Name = "lblArticulo";
-            lblArticulo.Size = new Size(49, 15);
+            lblArticulo.Size = new Size(55, 15);
             lblArticulo.TabIndex = 11;
-            lblArticulo.Text = "Articulo";
+            lblArticulo.Text = "Artículo:";
             // 
             // cboCatalogo
             // 
+            cboCatalogo.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             cboCatalogo.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboCatalogo.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cboCatalogo.FormattingEnabled = true;
             cboCatalogo.Location = new Point(270, 449);
             cboCatalogo.Name = "cboCatalogo";
-            cboCatalogo.Size = new Size(280, 23);
+            cboCatalogo.Size = new Size(280, 24);
             cboCatalogo.TabIndex = 12;
             // 
             // lblCantidad
             // 
+            lblCantidad.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblCantidad.AutoSize = true;
+            lblCantidad.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblCantidad.ForeColor = Color.Black;
             lblCantidad.Location = new Point(580, 430);
             lblCantidad.Name = "lblCantidad";
-            lblCantidad.Size = new Size(58, 15);
+            lblCantidad.Size = new Size(59, 15);
             lblCantidad.TabIndex = 13;
             lblCantidad.Text = "Cantidad:";
             // 
             // nudCantidad
             // 
+            nudCantidad.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            nudCantidad.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             nudCantidad.Location = new Point(580, 449);
             nudCantidad.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudCantidad.Name = "nudCantidad";
-            nudCantidad.Size = new Size(80, 23);
+            nudCantidad.Size = new Size(80, 24);
             nudCantidad.TabIndex = 14;
             nudCantidad.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
@@ -195,6 +281,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(241, 245, 249);
             ClientSize = new Size(807, 550);
             Controls.Add(nudCantidad);
             Controls.Add(lblCantidad);
@@ -210,12 +297,12 @@
             Controls.Add(lblOrden);
             Controls.Add(pnlSuperior);
             FormBorderStyle = FormBorderStyle.None;
-            Location = new Point(20, 400);
             Name = "FrmOrdenRepuestos";
             Text = "FrmOrdenRepuestos";
             Load += FrmOrdenRepuestos_Load;
             pnlSuperior.ResumeLayout(false);
             pnlSuperior.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pbxIcono).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvRepuestos).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudCantidad).EndInit();
             ResumeLayout(false);
@@ -225,6 +312,7 @@
         #endregion
 
         private Panel pnlSuperior;
+        private PictureBox pbxIcono;
         private Label lblTitulo;
         private Label lblOrden;
         private ComboBox cboOrdenes;

@@ -3,59 +3,73 @@
 @inject HttpClient Http
 @inject SesionService Sesion
 
-<PageTitle>Entregas y Garantías</PageTitle>
+<PageTitle>Entregas y Garantías | TechService</PageTitle>
 
 @if (!Sesion.EstaAutenticado)
 {
-    <div class="alert alert-warning m-4">
+    <div class="alert alert-warning m-4 shadow-sm border-0">
         <i class="bi bi-lock-fill me-2"></i> Debes iniciar sesión para ver esta página.
         <a class="btn btn-primary btn-sm ms-3" href="/login">Ir a login</a>
     </div>
 }
 else
 {
-    <div class="container-fluid py-3">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h3 class="mb-0" style="color:#0b162c;">
-                <i class="bi bi-shield-check me-2"></i>Entregas y Garantías
-            </h3>
-            <button class="btn btn-primary" style="background:#0d6efd;" @onclick="CargarTodo" disabled="@cargando">
-                @if (cargando)
-                {
-                    <span class="spinner-border spinner-border-sm me-1"></span>
-                }
-                else
-                {
-                    <i class="bi bi-arrow-clockwise me-1"></i>
-                }
-                Actualizar
-            </button>
+    <div class="container my-4">
+        <!-- Encabezado -->
+        <div class="row mb-4 align-items-center">
+            <div class="col-md-8">
+                <h2 class="fw-bold text-primary mb-1">
+                    <i class="bi bi-shield-check me-2"></i>Entregas y Garantías
+                </h2>
+                <p class="text-muted mb-0">Registra la entrega de equipos reparados, realiza el cobro y emite garantías.</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <button class="btn btn-outline-primary" @onclick="CargarTodo" disabled="@cargando">
+                    @if (cargando)
+                    {
+                        <span class="spinner-border spinner-border-sm me-1"></span>
+                    }
+                    else
+                    {
+                        <i class="bi bi-arrow-clockwise me-1"></i>
+                    }
+                    Actualizar
+                </button>
+            </div>
         </div>
 
         @if (!string.IsNullOrWhiteSpace(error))
         {
-            <div class="alert alert-danger">@error</div>
+            <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>@error
+                <button type="button" class="btn-close" @onclick="() => error = null"></button>
+            </div>
         }
 
         @if (!string.IsNullOrWhiteSpace(mensaje))
         {
-            <div class="alert alert-success">@mensaje</div>
+            <div class="alert alert-success alert-dismissible fade show shadow-sm border-0" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>@mensaje
+                <button type="button" class="btn-close" @onclick="() => mensaje = null"></button>
+            </div>
         }
 
-        <div class="row g-3 mb-4">
+        <div class="row g-4 mb-4">
             <div class="col-lg-6">
-                <div class="card h-100">
-                    <div class="card-header fw-bold" style="color:#0b162c;">
-                        1. Seleccionar Orden Reparada
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-header text-white py-3" style="background-color: #0b162c;">
+                        <h6 class="mb-0 fw-bold">
+                            <i class="bi bi-clipboard2-check-fill me-2 text-primary"></i>1. Seleccionar Orden Reparada
+                        </h6>
                     </div>
                     <div class="card-body">
                         <div class="mb-3">
-                            <label class="form-label">Buscar por tracking</label>
+                            <label class="form-label fw-semibold">Buscar por tracking</label>
                             <input type="text" class="form-control" @bind="filtroTracking" @bind:event="oninput" placeholder="Ej. ORD-001" />
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Orden en estado Reparado</label>
+                            <label class="form-label fw-semibold">Orden en estado Reparado</label>
                             <select class="form-select" value="@ordenSeleccionadaId" @onchange="OnOrdenChanged">
                                 <option value="0">-- Seleccione una orden --</option>
                                 @foreach (var o in OrdenesReparadasFiltradas)
@@ -72,7 +86,7 @@ else
                                 <div><strong>Equipo:</strong> @ordenActual.MarcaModelo</div>
                                 <div><strong>Mano de obra:</strong> RD$ @ordenActual.CostoManoObra.ToString("N2")</div>
                                 <div><strong>Repuestos aprobados:</strong> RD$ @totalRepuestosAprobados.ToString("N2")</div>
-                                <div class="fs-5 fw-bold mt-2" style="color:#0b162c;">
+                                <div class="fs-5 fw-bold mt-2 text-primary">
                                     Total a cobrar: RD$ @TotalCobrado.ToString("N2")
                                 </div>
                             </div>
@@ -82,13 +96,15 @@ else
             </div>
 
             <div class="col-lg-6">
-                <div class="card h-100">
-                    <div class="card-header fw-bold" style="color:#0b162c;">
-                        2. Datos de Entrega y Garantía
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-header text-white py-3" style="background-color: #0b162c;">
+                        <h6 class="mb-0 fw-bold">
+                            <i class="bi bi-shield-fill-check me-2 text-primary"></i>2. Datos de Entrega y Garantía
+                        </h6>
                     </div>
                     <div class="card-body">
                         <div class="mb-3">
-                            <label class="form-label">Método de pago</label>
+                            <label class="form-label fw-semibold">Método de pago</label>
                             <select class="form-select" @bind="metodoPagoId">
                                 <option value="1">Efectivo</option>
                                 <option value="2">Tarjeta</option>
@@ -97,19 +113,23 @@ else
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Días de garantía</label>
+                            <label class="form-label fw-semibold">Días de garantía</label>
                             <input type="number" class="form-control" min="0" @bind="diaGarantia" />
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Observación final</label>
+                            <label class="form-label fw-semibold">Observación final</label>
                             <textarea class="form-control" rows="3" @bind="observacionFinal"></textarea>
                         </div>
 
-                        <button class="btn btn-primary" style="background:#0d6efd;" @onclick="RegistrarEntrega" disabled="@(ordenActual is null || guardando)">
+                        <button class="btn btn-primary fw-semibold" @onclick="RegistrarEntrega" disabled="@(ordenActual is null || guardando)">
                             @if (guardando)
                             {
                                 <span class="spinner-border spinner-border-sm me-1"></span>
+                            }
+                            else
+                            {
+                                <i class="bi bi-check-circle me-1"></i>
                             }
                             Registrar entrega
                         </button>
@@ -118,9 +138,12 @@ else
             </div>
         </div>
 
-        <div class="card">
-            <div class="card-header fw-bold" style="color:#0b162c;">
-                Entregas y Garantías Emitidas (@entregas.Count)
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <h6 class="mb-0 fw-bold text-dark">
+                    Entregas y Garantías Emitidas
+                    <span class="badge bg-primary-subtle text-primary ms-1">@entregas.Count</span>
+                </h6>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">

@@ -28,7 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle headerCellStyle = new DataGridViewCellStyle();
+            DataGridViewCellStyle alternatingRowStyle = new DataGridViewCellStyle();
+            DataGridViewCellStyle defaultCellStyle = new DataGridViewCellStyle();
             pnlTop = new Panel();
+            pbxIcono = new PictureBox();
             btnCLose = new Button();
             lblTitulo = new Label();
             lblTracking = new Label();
@@ -56,6 +60,7 @@
             btnLimpiar = new Button();
             dgvEntregas = new DataGridView();
             pnlTop.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pbxIcono).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudDiasGarantia).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvEntregas).BeginInit();
             SuspendLayout();
@@ -65,34 +70,47 @@
             pnlTop.BackColor = Color.FromArgb(5, 8, 100);
             pnlTop.Controls.Add(btnCLose);
             pnlTop.Controls.Add(lblTitulo);
+            pnlTop.Controls.Add(pbxIcono);
             pnlTop.Dock = DockStyle.Top;
             pnlTop.Location = new Point(0, 0);
             pnlTop.Name = "pnlTop";
-            pnlTop.Size = new Size(805, 50);
+            pnlTop.Size = new Size(805, 34);
             pnlTop.TabIndex = 0;
+            // 
+            // pbxIcono
+            // 
+            pbxIcono.Image = Properties.Resources.EntregasGarantia;
+            pbxIcono.Location = new Point(8, 3);
+            pbxIcono.Name = "pbxIcono";
+            pbxIcono.Size = new Size(28, 28);
+            pbxIcono.SizeMode = PictureBoxSizeMode.Zoom;
+            pbxIcono.TabIndex = 0;
+            pbxIcono.TabStop = false;
             // 
             // btnCLose
             // 
             btnCLose.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnCLose.BackColor = Color.FromArgb(5, 8, 100);
+            btnCLose.Cursor = Cursors.Hand;
+            btnCLose.FlatAppearance.BorderSize = 0;
             btnCLose.FlatStyle = FlatStyle.Flat;
-            btnCLose.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            btnCLose.ForeColor = Color.White;
-            btnCLose.Location = new Point(763, 8);
+            btnCLose.Image = Properties.Resources.Cancelar;
+            btnCLose.Location = new Point(771, 2);
             btnCLose.Name = "btnCLose";
-            btnCLose.Size = new Size(35, 35);
+            btnCLose.Size = new Size(30, 30);
             btnCLose.TabIndex = 2;
-            btnCLose.Text = "X";
-            btnCLose.UseVisualStyleBackColor = true;
+            btnCLose.UseVisualStyleBackColor = false;
             btnCLose.Click += btnCLose_Click;
             // 
             // lblTitulo
             // 
             lblTitulo.AutoSize = true;
-            lblTitulo.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblTitulo.BackColor = Color.FromArgb(5, 8, 100);
+            lblTitulo.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitulo.ForeColor = Color.White;
-            lblTitulo.Location = new Point(60, 10);
+            lblTitulo.Location = new Point(42, 6);
             lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(193, 25);
+            lblTitulo.Size = new Size(165, 21);
             lblTitulo.TabIndex = 1;
             lblTitulo.Text = "Entregas y Garantías";
             lblTitulo.Click += label1_Click;
@@ -100,63 +118,79 @@
             // lblTracking
             // 
             lblTracking.AutoSize = true;
+            lblTracking.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTracking.ForeColor = Color.Black;
             lblTracking.Location = new Point(20, 70);
             lblTracking.Name = "lblTracking";
-            lblTracking.Size = new Size(55, 15);
+            lblTracking.Size = new Size(57, 15);
             lblTracking.TabIndex = 1;
             lblTracking.Text = "Tracking:";
             lblTracking.Click += lblTracking_Click;
             // 
             // txtTracking
             // 
-            txtTracking.Location = new Point(100, 67);
+            txtTracking.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtTracking.Location = new Point(100, 66);
             txtTracking.Name = "txtTracking";
-            txtTracking.Size = new Size(200, 23);
+            txtTracking.Size = new Size(200, 24);
             txtTracking.TabIndex = 2;
             txtTracking.TextChanged += txtTracking_TextChanged;
             // 
             // btnBuscar
             // 
-            btnBuscar.Location = new Point(310, 65);
+            btnBuscar.BackColor = Color.FromArgb(13, 110, 253);
+            btnBuscar.Cursor = Cursors.Hand;
+            btnBuscar.FlatAppearance.BorderSize = 0;
+            btnBuscar.FlatStyle = FlatStyle.Flat;
+            btnBuscar.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnBuscar.ForeColor = Color.White;
+            btnBuscar.Location = new Point(310, 64);
             btnBuscar.Name = "btnBuscar";
-            btnBuscar.Size = new Size(90, 30);
+            btnBuscar.Size = new Size(90, 28);
             btnBuscar.TabIndex = 3;
-            btnBuscar.Text = "Buscar";
-            btnBuscar.UseVisualStyleBackColor = true;
+            btnBuscar.Text = "🔍 Buscar";
+            btnBuscar.UseVisualStyleBackColor = false;
             // 
             // lblOrden
             // 
             lblOrden.AutoSize = true;
+            lblOrden.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblOrden.ForeColor = Color.Black;
             lblOrden.Location = new Point(20, 110);
             lblOrden.Name = "lblOrden";
-            lblOrden.Size = new Size(92, 15);
+            lblOrden.Size = new Size(98, 15);
             lblOrden.TabIndex = 4;
             lblOrden.Text = "Orden reparada:";
             // 
             // comboBox1
             // 
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBox1.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(130, 107);
+            comboBox1.Location = new Point(130, 106);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(300, 23);
+            comboBox1.Size = new Size(300, 24);
             comboBox1.TabIndex = 5;
             // 
             // lblClienteT
             // 
             lblClienteT.AutoSize = true;
+            lblClienteT.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblClienteT.ForeColor = Color.Black;
             lblClienteT.Location = new Point(20, 150);
             lblClienteT.Name = "lblClienteT";
-            lblClienteT.Size = new Size(47, 15);
+            lblClienteT.Size = new Size(49, 15);
             lblClienteT.TabIndex = 6;
             lblClienteT.Text = "Cliente:";
             // 
             // lblCliente
             // 
             lblCliente.AutoSize = true;
+            lblCliente.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblCliente.ForeColor = Color.FromArgb(15, 23, 42);
             lblCliente.Location = new Point(130, 150);
             lblCliente.Name = "lblCliente";
-            lblCliente.Size = new Size(12, 15);
+            lblCliente.Size = new Size(12, 17);
             lblCliente.TabIndex = 7;
             lblCliente.Text = "-";
             lblCliente.Click += label2_Click;
@@ -164,164 +198,224 @@
             // lblEquipoT
             // 
             lblEquipoT.AutoSize = true;
+            lblEquipoT.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblEquipoT.ForeColor = Color.Black;
             lblEquipoT.Location = new Point(20, 180);
             lblEquipoT.Name = "lblEquipoT";
-            lblEquipoT.Size = new Size(47, 15);
+            lblEquipoT.Size = new Size(49, 15);
             lblEquipoT.TabIndex = 9;
             lblEquipoT.Text = "Equipo:";
             // 
             // lblEquipo
             // 
             lblEquipo.AutoSize = true;
+            lblEquipo.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblEquipo.ForeColor = Color.FromArgb(15, 23, 42);
             lblEquipo.Location = new Point(130, 180);
             lblEquipo.Name = "lblEquipo";
-            lblEquipo.Size = new Size(12, 15);
+            lblEquipo.Size = new Size(12, 17);
             lblEquipo.TabIndex = 10;
             lblEquipo.Text = "-";
             // 
             // lblManoObraT
             // 
             lblManoObraT.AutoSize = true;
+            lblManoObraT.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblManoObraT.ForeColor = Color.Black;
             lblManoObraT.Location = new Point(20, 210);
             lblManoObraT.Name = "lblManoObraT";
-            lblManoObraT.Size = new Size(84, 15);
+            lblManoObraT.Size = new Size(88, 15);
             lblManoObraT.TabIndex = 11;
             lblManoObraT.Text = "Mano de obra:";
             // 
             // lblManoObra
             // 
             lblManoObra.AutoSize = true;
+            lblManoObra.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblManoObra.ForeColor = Color.FromArgb(15, 23, 42);
             lblManoObra.Location = new Point(130, 210);
             lblManoObra.Name = "lblManoObra";
-            lblManoObra.Size = new Size(28, 15);
+            lblManoObra.Size = new Size(32, 17);
             lblManoObra.TabIndex = 12;
             lblManoObra.Text = "0.00";
             // 
             // lblRepuestosT
             // 
             lblRepuestosT.AutoSize = true;
+            lblRepuestosT.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblRepuestosT.ForeColor = Color.Black;
             lblRepuestosT.Location = new Point(20, 240);
             lblRepuestosT.Name = "lblRepuestosT";
-            lblRepuestosT.Size = new Size(123, 15);
+            lblRepuestosT.Size = new Size(129, 15);
             lblRepuestosT.TabIndex = 13;
             lblRepuestosT.Text = "Repuestos aprobados:";
             // 
             // lblRepuestos
             // 
             lblRepuestos.AutoSize = true;
+            lblRepuestos.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblRepuestos.ForeColor = Color.FromArgb(15, 23, 42);
             lblRepuestos.Location = new Point(180, 240);
             lblRepuestos.Name = "lblRepuestos";
-            lblRepuestos.Size = new Size(28, 15);
+            lblRepuestos.Size = new Size(32, 17);
             lblRepuestos.TabIndex = 14;
             lblRepuestos.Text = "0.00";
             // 
             // lblTotalT
             // 
             lblTotalT.AutoSize = true;
+            lblTotalT.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTotalT.ForeColor = Color.Black;
             lblTotalT.Location = new Point(20, 270);
             lblTotalT.Name = "lblTotalT";
-            lblTotalT.Size = new Size(82, 15);
+            lblTotalT.Size = new Size(86, 15);
             lblTotalT.TabIndex = 15;
             lblTotalT.Text = "Total a cobrar:";
             // 
             // lblTotal
             // 
             lblTotal.AutoSize = true;
-            lblTotal.Location = new Point(180, 270);
+            lblTotal.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTotal.ForeColor = Color.FromArgb(16, 185, 129);
+            lblTotal.Location = new Point(180, 269);
             lblTotal.Name = "lblTotal";
-            lblTotal.Size = new Size(28, 15);
+            lblTotal.Size = new Size(36, 19);
             lblTotal.TabIndex = 16;
             lblTotal.Text = "0.00";
             // 
             // lblMetodoT
             // 
             lblMetodoT.AutoSize = true;
+            lblMetodoT.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblMetodoT.ForeColor = Color.Black;
             lblMetodoT.Location = new Point(450, 110);
             lblMetodoT.Name = "lblMetodoT";
-            lblMetodoT.Size = new Size(98, 15);
+            lblMetodoT.Size = new Size(103, 15);
             lblMetodoT.TabIndex = 17;
             lblMetodoT.Text = "Método de pago:";
             // 
             // cmbMetodoPago
             // 
             cmbMetodoPago.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbMetodoPago.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbMetodoPago.FormattingEnabled = true;
-            cmbMetodoPago.Location = new Point(570, 107);
+            cmbMetodoPago.Location = new Point(570, 106);
             cmbMetodoPago.Name = "cmbMetodoPago";
-            cmbMetodoPago.Size = new Size(180, 23);
+            cmbMetodoPago.Size = new Size(180, 24);
             cmbMetodoPago.TabIndex = 18;
             // 
             // lblGarantiaT
             // 
             lblGarantiaT.AutoSize = true;
+            lblGarantiaT.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblGarantiaT.ForeColor = Color.Black;
             lblGarantiaT.Location = new Point(450, 150);
             lblGarantiaT.Name = "lblGarantiaT";
-            lblGarantiaT.Size = new Size(94, 15);
+            lblGarantiaT.Size = new Size(98, 15);
             lblGarantiaT.TabIndex = 19;
             lblGarantiaT.Text = "Días de garantía:";
             // 
             // txtObservacion
             // 
-            txtObservacion.Location = new Point(20, 305);
+            txtObservacion.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtObservacion.Location = new Point(20, 315);
             txtObservacion.Multiline = true;
             txtObservacion.Name = "txtObservacion";
-            txtObservacion.Size = new Size(420, 70);
+            txtObservacion.Size = new Size(420, 68);
             txtObservacion.TabIndex = 20;
             txtObservacion.TextChanged += txtObservacion_TextChanged;
             // 
             // lblObservacion
             // 
             lblObservacion.AutoSize = true;
-            lblObservacion.Location = new Point(20, 285);
+            lblObservacion.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblObservacion.ForeColor = Color.Black;
+            lblObservacion.Location = new Point(20, 295);
             lblObservacion.Name = "lblObservacion";
-            lblObservacion.Size = new Size(102, 15);
+            lblObservacion.Size = new Size(107, 15);
             lblObservacion.TabIndex = 21;
             lblObservacion.Text = "Observación final:";
             // 
             // nudDiasGarantia
             // 
-            nudDiasGarantia.Location = new Point(570, 148);
+            nudDiasGarantia.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            nudDiasGarantia.Location = new Point(570, 146);
             nudDiasGarantia.Maximum = new decimal(new int[] { 365, 0, 0, 0 });
             nudDiasGarantia.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudDiasGarantia.Name = "nudDiasGarantia";
-            nudDiasGarantia.Size = new Size(120, 23);
+            nudDiasGarantia.Size = new Size(120, 24);
             nudDiasGarantia.TabIndex = 22;
             nudDiasGarantia.Value = new decimal(new int[] { 30, 0, 0, 0 });
             // 
             // btnConfirmar
             // 
-            btnConfirmar.Location = new Point(20, 402);
+            btnConfirmar.BackColor = Color.ForestGreen;
+            btnConfirmar.Cursor = Cursors.Hand;
+            btnConfirmar.FlatAppearance.BorderSize = 0;
+            btnConfirmar.FlatStyle = FlatStyle.Flat;
+            btnConfirmar.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnConfirmar.ForeColor = Color.White;
+            btnConfirmar.Location = new Point(20, 398);
             btnConfirmar.Name = "btnConfirmar";
-            btnConfirmar.Size = new Size(92, 23);
+            btnConfirmar.Size = new Size(120, 30);
             btnConfirmar.TabIndex = 23;
-            btnConfirmar.Text = "Confirmar ";
-            btnConfirmar.UseVisualStyleBackColor = true;
+            btnConfirmar.Text = "Confirmar";
+            btnConfirmar.UseVisualStyleBackColor = false;
             // 
             // btnLimpiar
             // 
-            btnLimpiar.Location = new Point(161, 402);
+            btnLimpiar.BackColor = Color.FromArgb(100, 116, 139);
+            btnLimpiar.Cursor = Cursors.Hand;
+            btnLimpiar.FlatAppearance.BorderSize = 0;
+            btnLimpiar.FlatStyle = FlatStyle.Flat;
+            btnLimpiar.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnLimpiar.ForeColor = Color.White;
+            btnLimpiar.Location = new Point(161, 398);
             btnLimpiar.Name = "btnLimpiar";
-            btnLimpiar.Size = new Size(92, 23);
+            btnLimpiar.Size = new Size(110, 30);
             btnLimpiar.TabIndex = 24;
             btnLimpiar.Text = "Limpiar";
-            btnLimpiar.UseVisualStyleBackColor = true;
+            btnLimpiar.UseVisualStyleBackColor = false;
             // 
             // dgvEntregas
             // 
             dgvEntregas.AllowUserToAddRows = false;
+            dgvEntregas.AllowUserToDeleteRows = false;
+            alternatingRowStyle.BackColor = Color.FromArgb(248, 250, 252);
+            dgvEntregas.AlternatingRowsDefaultCellStyle = alternatingRowStyle;
+            dgvEntregas.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvEntregas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvEntregas.BackgroundColor = Color.White;
+            dgvEntregas.BorderStyle = BorderStyle.None;
+            headerCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            headerCellStyle.BackColor = Color.FromArgb(15, 23, 42);
+            headerCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            headerCellStyle.ForeColor = Color.White;
+            dgvEntregas.ColumnHeadersDefaultCellStyle = headerCellStyle;
             dgvEntregas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvEntregas.Location = new Point(20, 450);
+            defaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            defaultCellStyle.BackColor = Color.White;
+            defaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            defaultCellStyle.ForeColor = Color.FromArgb(15, 23, 42);
+            defaultCellStyle.SelectionBackColor = SystemColors.Highlight;
+            defaultCellStyle.SelectionForeColor = SystemColors.HighlightText;
+            dgvEntregas.DefaultCellStyle = defaultCellStyle;
+            dgvEntregas.EnableHeadersVisualStyles = false;
+            dgvEntregas.GridColor = Color.FromArgb(226, 232, 240);
+            dgvEntregas.Location = new Point(20, 445);
+            dgvEntregas.MultiSelect = false;
             dgvEntregas.Name = "dgvEntregas";
             dgvEntregas.ReadOnly = true;
+            dgvEntregas.RowHeadersVisible = false;
             dgvEntregas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvEntregas.Size = new Size(760, 130);
+            dgvEntregas.Size = new Size(760, 135);
             dgvEntregas.TabIndex = 25;
             // 
             // FrmEntregasGarantia
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.ActiveBorder;
+            BackColor = Color.FromArgb(241, 245, 249);
             ClientSize = new Size(805, 590);
             Controls.Add(dgvEntregas);
             Controls.Add(btnLimpiar);
@@ -349,13 +443,13 @@
             Controls.Add(lblTracking);
             Controls.Add(pnlTop);
             FormBorderStyle = FormBorderStyle.None;
-            Location = new Point(20, 440);
             Name = "FrmEntregasGarantia";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Entregas y Garantías";
             Load += FrmEntregasGarantia_Load;
             pnlTop.ResumeLayout(false);
             pnlTop.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pbxIcono).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudDiasGarantia).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvEntregas).EndInit();
             ResumeLayout(false);
@@ -365,6 +459,7 @@
         #endregion
 
         private Panel pnlTop;
+        private PictureBox pbxIcono;
         private Label lblTitulo;
         private Button btnCLose;
         private Label lblTracking;

@@ -3,42 +3,52 @@
 @inject HttpClient Http
 @inject SesionService Sesion
 
-<PageTitle>Dashboard</PageTitle>
+<PageTitle>Dashboard | TechService</PageTitle>
 
 @if (!Sesion.EstaAutenticado)
 {
-    <div class="alert alert-warning m-4">
+    <div class="alert alert-warning m-4 shadow-sm border-0">
         <i class="bi bi-lock-fill me-2"></i> Debes iniciar sesión para ver esta página.
         <a class="btn btn-primary btn-sm ms-3" href="/login">Ir a login</a>
     </div>
 }
 else
 {
-    <div class="container-fluid py-3">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h3 class="mb-0" style="color:#0b162c;"><i class="bi bi-speedometer2 me-2"></i>Dashboard</h3>
-            <button class="btn btn-primary" style="background:#0d6efd;" @onclick="Cargar" disabled="@cargando">
-                @if (cargando)
-                {
-                    <span class="spinner-border spinner-border-sm me-1"></span>
-                }
-                else
-                {
-                    <i class="bi bi-arrow-clockwise me-1"></i>
-                }
-                Actualizar
-            </button>
+    <div class="container my-4">
+        <!-- Encabezado -->
+        <div class="row mb-4 align-items-center">
+            <div class="col-md-8">
+                <h2 class="fw-bold text-primary mb-1">
+                    <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                </h2>
+                <p class="text-muted mb-0">Resumen general de órdenes, clientes, ventas y alertas de inventario.</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <button class="btn btn-outline-primary" @onclick="Cargar" disabled="@cargando">
+                    @if (cargando)
+                    {
+                        <span class="spinner-border spinner-border-sm me-1"></span>
+                    }
+                    else
+                    {
+                        <i class="bi bi-arrow-clockwise me-1"></i>
+                    }
+                    Actualizar
+                </button>
+            </div>
         </div>
 
         @if (!string.IsNullOrEmpty(error))
         {
-            <div class="alert alert-danger">@error</div>
+            <div class="alert alert-danger shadow-sm border-0">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>@error
+            </div>
         }
 
         @* ---------- TARJETAS KPI ---------- *@
         <div class="row g-3 mb-4">
             <div class="col-6 col-lg-3">
-                <div class="card text-white h-100" style="background:#0b162c;">
+                <div class="card text-white h-100 shadow-sm border-0" style="background:#0b162c;">
                     <div class="card-body">
                         <div class="small text-uppercase opacity-75">Órdenes activas</div>
                         <div class="fs-2 fw-bold">@ordenesActivas</div>
@@ -46,7 +56,7 @@ else
                 </div>
             </div>
             <div class="col-6 col-lg-3">
-                <div class="card text-white h-100" style="background:#0d6efd;">
+                <div class="card text-white h-100 shadow-sm border-0" style="background:#0d6efd;">
                     <div class="card-body">
                         <div class="small text-uppercase opacity-75">Reparadas</div>
                         <div class="fs-2 fw-bold">@ordenesReparadas</div>
@@ -54,7 +64,7 @@ else
                 </div>
             </div>
             <div class="col-6 col-lg-3">
-                <div class="card text-white h-100" style="background:#0b162c;">
+                <div class="card text-white h-100 shadow-sm border-0" style="background:#0b162c;">
                     <div class="card-body">
                         <div class="small text-uppercase opacity-75">Total clientes</div>
                         <div class="fs-2 fw-bold">@totalClientes</div>
@@ -62,7 +72,7 @@ else
                 </div>
             </div>
             <div class="col-6 col-lg-3">
-                <div class="card text-white h-100" style="background:#0d6efd;">
+                <div class="card text-white h-100 shadow-sm border-0" style="background:#0d6efd;">
                     <div class="card-body">
                         <div class="small text-uppercase opacity-75">Total ventas</div>
                         <div class="fs-2 fw-bold">RD$ @totalVentas.ToString("N2")</div>
@@ -72,9 +82,12 @@ else
         </div>
 
         @* ---------- ÚLTIMAS ÓRDENES ---------- *@
-        <div class="card mb-4">
-            <div class="card-header fw-bold" style="color:#0b162c;">
-                <i class="bi bi-tools me-2"></i>Últimas órdenes
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-white py-3">
+                <h6 class="mb-0 fw-bold text-dark">
+                    <i class="bi bi-tools me-2 text-primary"></i>Últimas órdenes
+                    <span class="badge bg-primary-subtle text-primary ms-1">@ultimasOrdenes.Count</span>
+                </h6>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover mb-0 align-middle">
@@ -95,7 +108,7 @@ else
                         @foreach (var o in ultimasOrdenes)
                         {
                             <tr>
-                                <td>@o.CodigoTracking</td>
+                                <td class="fw-semibold">@o.CodigoTracking</td>
                                 <td>@o.ClienteNombre</td>
                                 <td>@o.MarcaModelo</td>
                                 <td><span class="badge bg-primary">@o.EstadoNombre</span></td>
@@ -108,9 +121,12 @@ else
         </div>
 
         @* ---------- STOCK BAJO ---------- *@
-        <div class="card">
-            <div class="card-header fw-bold text-danger">
-                <i class="bi bi-exclamation-triangle-fill me-2"></i>Alertas de stock bajo
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <h6 class="mb-0 fw-bold text-danger">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Alertas de stock bajo
+                    <span class="badge bg-danger-subtle text-danger ms-1">@stockBajo.Count</span>
+                </h6>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover mb-0 align-middle">
