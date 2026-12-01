@@ -18,6 +18,15 @@ namespace TechService.WinForms.Forms
 
         private List<OrdenHistorialView> _listaOrdenes = new();
         private List<OrdenHistorialView> _listaFiltrada = new();
+        private List<OrdenHistorialView> _listaPaginaActual = new();
+
+        #region PAGINACION
+        private int PaginaActual = 1;
+        private int RecordsPerPage = 10;
+        private int RegistrosTotales = 0;
+        private int PaginasTotales = 1;
+        private bool _cargandoPaginacion = false;
+        #endregion
 
         public FrmHistorial()
         {
@@ -35,6 +44,12 @@ namespace TechService.WinForms.Forms
             txtBuscar.TextChanged += (s, e) => AplicarFiltro();
             cbxEstado.SelectedIndexChanged += (s, e) => AplicarFiltro();
 
+            cbxRegistrosPorPagina.SelectedIndexChanged += cbxRegistrosPorPagina_SelectedIndexChanged;
+            btnPrimero.Click += btnPrimero_Click;
+            btnAnterior.Click += btnAnterior_Click;
+            btnSiguiente.Click += btnSiguiente_Click;
+            btnUltimo.Click += btnUltimo_Click;
+
             dgvOrdenes.CellClick += async (s, e) => await dgvOrdenes_CellClickAsync(e.RowIndex);
             dgvOrdenes.SelectionChanged += async (s, e) =>
             {
@@ -47,6 +62,7 @@ namespace TechService.WinForms.Forms
 
         private async Task CargarHistorialAsync()
         {
+            CargarOpcionesRegistrosPorPagina();
             CargarComboEstados();
 
             try
@@ -112,14 +128,71 @@ namespace TechService.WinForms.Forms
                 return coincideTexto && coincideEstado;
             }).OrderByDescending(o => o.FechaIngreso).ToList();
 
-            dgvOrdenes.DataSource = null;
-            dgvOrdenes.DataSource = _listaFiltrada;
+            PaginaActual = 1;
+            MostrarPaginaOrdenes();
+        }
 
-            lblTotalOrdenes.Text = $"Total de Órdenes: {_listaFiltrada.Count}";
+        #region FUNCIONES PAGINACION
+        private void CargarOpcionesRegistrosPorPagina()
+        {
+            _cargandoPaginacion = true;
+            cbxRegistrosPorPagina.Items.Clear();
+            cbxRegistrosPorPagina.Items.Add("Todos");
+            cbxRegistrosPorPagina.Items.Add("10");
+            cbxRegistrosPorPagina.Items.Add("20");
+            cbxRegistrosPorPagina.Items.Add("30");
+            cbxRegistrosPorPagina.SelectedIndex = 1; // Selecciona "10" por defecto
+            RecordsPerPage = 10;
+            _cargandoPaginacion = false;
+        }
+
+        private void ActualizarEtiquetasNavegacion()
+        {
+            lblPaginaActual.Text = $"Página {PaginaActual} de {PaginasTotales}";
+            lblTotalOrdenes.Text = $"Total de Órdenes: {RegistrosTotales}";
             decimal totalManoObra = _listaFiltrada.Sum(o => o.CostoManoObra);
             lblTotalManoObra.Text = string.Format(CulturaRd, "Total Facturado Mano de Obra: RD$ {0:N2}", totalManoObra);
+        }
 
-            if (_listaFiltrada.Count > 0)
+        private void ActualizarControlesPaginacion()
+        {
+            btnSiguiente.Enabled = PaginaActual < PaginasTotales;
+            btnAnterior.Enabled = PaginaActual > 1;
+            btnPrimero.Enabled = PaginaActual > 1;
+            btnUltimo.Enabled = PaginaActual < PaginasTotales;
+        }
+
+        private void MostrarPaginaOrdenes()
+        {
+            RegistrosTotales = _listaFiltrada.Count;
+
+            if (RecordsPerPage == int.MaxValue || RecordsPerPage <= 0)
+            {
+                PaginasTotales = 1;
+            }
+            else
+            {
+                PaginasTotales = (int)Math.Ceiling((double)RegistrosTotales / RecordsPerPage);
+                if (PaginasTotales == 0) PaginasTotales = 1;
+            }
+
+            if (PaginaActual > PaginasTotales) PaginaActual = PaginasTotales;
+            if (PaginaActual < 1) PaginaActual = 1;
+
+            _listaPaginaActual = RecordsPerPage == int.MaxValue
+                ? _listaFiltrada
+                : _listaFiltrada
+                    .Skip((PaginaActual - 1) * RecordsPerPage)
+                    .Take(RecordsPerPage)
+                    .ToList();
+
+            dgvOrdenes.DataSource = null;
+            dgvOrdenes.DataSource = _listaPaginaActual;
+
+            ActualizarEtiquetasNavegacion();
+            ActualizarControlesPaginacion();
+
+            if (_listaPaginaActual.Count > 0)
             {
                 dgvOrdenes.Rows[0].Selected = true;
             }
@@ -130,6 +203,54 @@ namespace TechService.WinForms.Forms
             }
         }
 
+        private void cbxRegistrosPorPagina_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (_cargandoPaginacion || cbxRegistrosPorPagina.SelectedItem == null) return;
+
+            string selectedValue = cbxRegistrosPorPagina.SelectedItem.ToString()!;
+            RecordsPerPage = selectedValue == "Todos" ? int.MaxValue : int.Parse(selectedValue);
+
+            PaginaActual = 1;
+            MostrarPaginaOrdenes();
+        }
+
+        private void btnPrimero_Click(object? sender, EventArgs e)
+        {
+            if (PaginaActual > 1)
+            {
+                PaginaActual = 1;
+                MostrarPaginaOrdenes();
+            }
+        }
+
+        private void btnAnterior_Click(object? sender, EventArgs e)
+        {
+            if (PaginaActual > 1)
+            {
+                PaginaActual--;
+                MostrarPaginaOrdenes();
+            }
+        }
+
+        private void btnSiguiente_Click(object? sender, EventArgs e)
+        {
+            if (PaginaActual < PaginasTotales)
+            {
+                PaginaActual++;
+                MostrarPaginaOrdenes();
+            }
+        }
+
+        private void btnUltimo_Click(object? sender, EventArgs e)
+        {
+            if (PaginasTotales > 0)
+            {
+                PaginaActual = PaginasTotales;
+                MostrarPaginaOrdenes();
+            }
+        }
+        #endregion
+
         private void LimpiarFiltros()
         {
             txtBuscar.Clear();
@@ -139,9 +260,9 @@ namespace TechService.WinForms.Forms
 
         private async Task dgvOrdenes_CellClickAsync(int rowIndex)
         {
-            if (rowIndex < 0 || rowIndex >= _listaFiltrada.Count) return;
+            if (rowIndex < 0 || rowIndex >= _listaPaginaActual.Count) return;
 
-            var orden = _listaFiltrada[rowIndex];
+            var orden = _listaPaginaActual[rowIndex];
 
             // Cargar Eventos
             try

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -30,55 +29,17 @@ namespace TechService.WinForms.Forms
         public FrmHistorialVentas()
         {
             InitializeComponent();
-            InicializarEventos();
+            dgvVentas.AutoGenerateColumns = false;
         }
 
-        private void InicializarEventos()
-        {
-            this.Load += async (s, e) => await FrmHistorialVentas_LoadAsync();
-            btnCLose.Click += (s, e) => this.Close();
-
-            btnBuscar.Click += (s, e) => AplicarFiltroYReiniciarPagina();
-            btnLimpiar.Click += (s, e) => LimpiarFiltros();
-            txtBuscar.TextChanged += (s, e) => AplicarFiltroYReiniciarPagina();
-            cbxEstado.SelectedIndexChanged += (s, e) => AplicarFiltroYReiniciarPagina();
-
-            cbxRegistrosPorPagina.SelectedIndexChanged += cbxRegistrosPorPagina_SelectedIndexChanged;
-            btnPrimero.Click += btnPrimero_Click;
-            btnAnterior.Click += btnAnterior_Click;
-            btnSiguiente.Click += btnSiguiente_Click;
-            btnUltimo.Click += btnUltimo_Click;
-
-            dgvVentas.CellDoubleClick += dgvVentas_CellDoubleClick;
-        }
-
-        private async Task FrmHistorialVentas_LoadAsync()
+        private async void FrmHistorialVentas_Load(object? sender, EventArgs e)
         {
             _inicializando = true;
-            ConfigurarGrid();
             CargarOpcionesRegistrosPorPagina();
             CargarComboMetodosPago();
             _inicializando = false;
 
             await CargarVentasDesdeApiAsync();
-        }
-
-        private void ConfigurarGrid()
-        {
-            dgvVentas.AutoGenerateColumns = false;
-            dgvVentas.DefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
-
-            colVentaId.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colCantidadItems.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-
-            colSubtotal.DefaultCellStyle.Format = "\"RD$\" #,##0.00";
-            colSubtotal.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-
-            colItbis.DefaultCellStyle.Format = "\"RD$\" #,##0.00";
-            colItbis.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-
-            colTotalVenta.DefaultCellStyle.Format = "\"RD$\" #,##0.00";
-            colTotalVenta.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
         }
 
         private void CargarOpcionesRegistrosPorPagina()
@@ -285,7 +246,32 @@ namespace TechService.WinForms.Forms
             CargarVentasEnGrid();
         }
 
-        #region EVENTOS PAGINACION Y DETALLE
+        #region EVENTOS
+        private void btnCLose_Click(object? sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnBuscar_Click(object? sender, EventArgs e)
+        {
+            AplicarFiltroYReiniciarPagina();
+        }
+
+        private void btnLimpiar_Click(object? sender, EventArgs e)
+        {
+            LimpiarFiltros();
+        }
+
+        private void txtBuscar_TextChanged(object? sender, EventArgs e)
+        {
+            AplicarFiltroYReiniciarPagina();
+        }
+
+        private void cbxEstado_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            AplicarFiltroYReiniciarPagina();
+        }
+
         private void cbxRegistrosPorPagina_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (_inicializando || cbxRegistrosPorPagina.SelectedItem == null) return;

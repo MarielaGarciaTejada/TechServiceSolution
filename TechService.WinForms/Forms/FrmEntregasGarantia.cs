@@ -15,9 +15,18 @@ namespace TechService.WinForms.Forms
 
         private List<OrdenDto> todasOrdenes = new();
         private List<OrdenDto> ordenesReparadas = new();
+        private List<EntregaGarantiaDto> entregas = new();
         private decimal totalManoObra;
         private decimal totalRepuesto;
         private bool cargandoOrdenes = false;
+
+        #region PAGINACION
+        private int PaginaActual = 1;
+        private int RecordsPerPage = 10;
+        private int RegistrosTotales = 0;
+        private int PaginasTotales = 1;
+        private bool cargandoPaginacion = false;
+        #endregion
 
         private sealed class MetodoPagoItem
         {
@@ -34,6 +43,12 @@ namespace TechService.WinForms.Forms
             btnConfirmar.Click += async (s, e) => await ConfirmarEntregaAsync();
             btnLimpiar.Click += (s, e) => LimpiarFormulario();
             comboBox1.SelectedIndexChanged += async (s, e) => await OrdenSeleccionadaAsync();
+
+            cbxRegistrosPorPagina.SelectedIndexChanged += cbxRegistrosPorPagina_SelectedIndexChanged;
+            btnPrimero.Click += btnPrimero_Click;
+            btnAnterior.Click += btnAnterior_Click;
+            btnSiguiente.Click += btnSiguiente_Click;
+            btnUltimo.Click += btnUltimo_Click;
         }
 
         private void ConfigurarMetodosPago()
@@ -52,6 +67,8 @@ namespace TechService.WinForms.Forms
 
         private async void FrmEntregasGarantia_Load(object sender, EventArgs e)
         {
+            CargarOpcionesRegistrosPorPagina();
+
             await CargarOrdenesAsync();
             if (IsDisposed || Disposing) return;
 
@@ -89,27 +106,136 @@ namespace TechService.WinForms.Forms
         {
             try
             {
-                var entregas = await api.ObtenerListaAsync<EntregaGarantiaDto>("api/entregasgarantia") ?? new();
+                entregas = (await api.ObtenerListaAsync<EntregaGarantiaDto>("api/entregasgarantia") ?? new())
+                    .OrderByDescending(x => x.EntregaId)
+                    .ToList();
                 if (IsDisposed || Disposing) return;
 
-                dgvEntregas.DataSource = entregas
-                    .OrderByDescending(x => x.EntregaId)
-                    .Select(x => new
-                    {
-                        Orden = todasOrdenes.FirstOrDefault(o => o.OrdenId == x.OrdenId)?.CodigoTracking ?? $"#{x.OrdenId}",
-                        Metodo = x.MetodoPagoNombre,
-                        FechaEntrega = x.FechaEntrega?.ToString("dd/MM/yyyy") ?? "-",
-                        DiasGarantia = x.DiaGarantia,
-                        Vence = x.FechaVencimientoGarantia?.ToString("dd/MM/yyyy") ?? "-",
-                        TotalCobrado = x.TotalCobrado.ToString("N2")
-                    })
-                    .ToList();
+                PaginaActual = 1;
+                MostrarPaginaEntregas();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error al cargar las entregas: " + ex.Message);
             }
         }
+
+        #region FUNCIONES PAGINACION
+        private void CargarOpcionesRegistrosPorPagina()
+        {
+            cargandoPaginacion = true;
+            cbxRegistrosPorPagina.Items.Clear();
+            cbxRegistrosPorPagina.Items.Add("Todos");
+            cbxRegistrosPorPagina.Items.Add("10");
+            cbxRegistrosPorPagina.Items.Add("20");
+            cbxRegistrosPorPagina.Items.Add("30");
+            cbxRegistrosPorPagina.SelectedIndex = 1; // Selecciona "10" por defecto
+            RecordsPerPage = 10;
+            cargandoPaginacion = false;
+        }
+
+        private void ActualizarEtiquetasNavegacion()
+        {
+            lblPaginaActual.Text = $"Página {PaginaActual} de {PaginasTotales}";
+            lblEntregasTotales.Text = "Total de Entregas: " + RegistrosTotales;
+        }
+
+        private void ActualizarControlesPaginacion()
+        {
+            btnSiguiente.Enabled = PaginaActual < PaginasTotales;
+            btnAnterior.Enabled = PaginaActual > 1;
+            btnPrimero.Enabled = PaginaActual > 1;
+            btnUltimo.Enabled = PaginaActual < PaginasTotales;
+        }
+
+        private void MostrarPaginaEntregas()
+        {
+            var filas = entregas.Select(x => new
+            {
+                Orden = todasOrdenes.FirstOrDefault(o => o.OrdenId == x.OrdenId)?.CodigoTracking ?? $"#{x.OrdenId}",
+                Metodo = x.MetodoPagoNombre,
+                FechaEntrega = x.FechaEntrega?.ToString("dd/MM/yyyy") ?? "-",
+                DiasGarantia = x.DiaGarantia,
+                Vence = x.FechaVencimientoGarantia?.ToString("dd/MM/yyyy") ?? "-",
+                TotalCobrado = x.TotalCobrado.ToString("N2")
+            }).ToList();
+
+            RegistrosTotales = filas.Count;
+
+            if (RecordsPerPage == int.MaxValue || RecordsPerPage <= 0)
+            {
+                PaginasTotales = 1;
+            }
+            else
+            {
+                PaginasTotales = (int)Math.Ceiling((double)RegistrosTotales / RecordsPerPage);
+                if (PaginasTotales == 0) PaginasTotales = 1;
+            }
+
+            if (PaginaActual > PaginasTotales) PaginaActual = PaginasTotales;
+            if (PaginaActual < 1) PaginaActual = 1;
+
+            var datosPagina = RecordsPerPage == int.MaxValue
+                ? filas
+                : filas
+                    .Skip((PaginaActual - 1) * RecordsPerPage)
+                    .Take(RecordsPerPage)
+                    .ToList();
+
+            dgvEntregas.DataSource = null;
+            dgvEntregas.DataSource = datosPagina;
+
+            ActualizarEtiquetasNavegacion();
+            ActualizarControlesPaginacion();
+        }
+
+        private void cbxRegistrosPorPagina_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (cargandoPaginacion || cbxRegistrosPorPagina.SelectedItem == null) return;
+
+            string selectedValue = cbxRegistrosPorPagina.SelectedItem.ToString()!;
+            RecordsPerPage = selectedValue == "Todos" ? int.MaxValue : int.Parse(selectedValue);
+
+            PaginaActual = 1;
+            MostrarPaginaEntregas();
+        }
+
+        private void btnPrimero_Click(object? sender, EventArgs e)
+        {
+            if (PaginaActual > 1)
+            {
+                PaginaActual = 1;
+                MostrarPaginaEntregas();
+            }
+        }
+
+        private void btnAnterior_Click(object? sender, EventArgs e)
+        {
+            if (PaginaActual > 1)
+            {
+                PaginaActual--;
+                MostrarPaginaEntregas();
+            }
+        }
+
+        private void btnSiguiente_Click(object? sender, EventArgs e)
+        {
+            if (PaginaActual < PaginasTotales)
+            {
+                PaginaActual++;
+                MostrarPaginaEntregas();
+            }
+        }
+
+        private void btnUltimo_Click(object? sender, EventArgs e)
+        {
+            if (PaginasTotales > 0)
+            {
+                PaginaActual = PaginasTotales;
+                MostrarPaginaEntregas();
+            }
+        }
+        #endregion
 
         private async Task OrdenSeleccionadaAsync()
         {

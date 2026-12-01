@@ -26,18 +26,6 @@ namespace TechService.WinForms.Forms
         {
             this.Load += async (s, e) => await CargarDatosDashboardAsync();
             btnActualizar.Click += async (s, e) => await CargarDatosDashboardAsync();
-
-            // Bordes de acento izquierdo para las tarjetas KPI
-            pnlCard1.Paint += (s, e) => DibujarBordeAcento(e.Graphics, pnlCard1, Color.FromArgb(13, 110, 253));
-            pnlCard2.Paint += (s, e) => DibujarBordeAcento(e.Graphics, pnlCard2, Color.FromArgb(16, 185, 129));
-            pnlCard3.Paint += (s, e) => DibujarBordeAcento(e.Graphics, pnlCard3, Color.FromArgb(245, 158, 11));
-            pnlCard4.Paint += (s, e) => DibujarBordeAcento(e.Graphics, pnlCard4, Color.FromArgb(15, 23, 42));
-        }
-
-        private void DibujarBordeAcento(Graphics g, Panel panel, Color color)
-        {
-            using var brush = new SolidBrush(color);
-            g.FillRectangle(brush, 0, 0, 5, panel.Height);
         }
 
         public async Task CargarDatosDashboardAsync()

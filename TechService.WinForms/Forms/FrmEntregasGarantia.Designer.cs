@@ -59,10 +59,20 @@
             btnConfirmar = new Button();
             btnLimpiar = new Button();
             dgvEntregas = new DataGridView();
+            pnlFooter = new Panel();
+            btnSiguiente = new Button();
+            btnUltimo = new Button();
+            btnAnterior = new Button();
+            btnPrimero = new Button();
+            lblEntregasTotales = new Label();
+            lblPaginaActual = new Label();
+            cbxRegistrosPorPagina = new ComboBox();
+            lblShow = new Label();
             pnlTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbxIcono).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudDiasGarantia).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvEntregas).BeginInit();
+            pnlFooter.SuspendLayout();
             SuspendLayout();
             // 
             // pnlTop
@@ -408,8 +418,126 @@
             dgvEntregas.ReadOnly = true;
             dgvEntregas.RowHeadersVisible = false;
             dgvEntregas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvEntregas.Size = new Size(760, 135);
+            dgvEntregas.Size = new Size(760, 100);
             dgvEntregas.TabIndex = 25;
+            // 
+            // pnlFooter
+            // 
+            pnlFooter.BackColor = Color.FromArgb(15, 23, 42);
+            pnlFooter.Controls.Add(btnSiguiente);
+            pnlFooter.Controls.Add(btnUltimo);
+            pnlFooter.Controls.Add(btnAnterior);
+            pnlFooter.Controls.Add(btnPrimero);
+            pnlFooter.Controls.Add(lblEntregasTotales);
+            pnlFooter.Controls.Add(lblPaginaActual);
+            pnlFooter.Controls.Add(cbxRegistrosPorPagina);
+            pnlFooter.Controls.Add(lblShow);
+            pnlFooter.Dock = DockStyle.Bottom;
+            pnlFooter.Location = new Point(0, 553);
+            pnlFooter.Name = "pnlFooter";
+            pnlFooter.Size = new Size(805, 37);
+            pnlFooter.TabIndex = 26;
+            // 
+            // btnSiguiente
+            // 
+            btnSiguiente.Cursor = Cursors.Hand;
+            btnSiguiente.FlatAppearance.BorderSize = 0;
+            btnSiguiente.FlatStyle = FlatStyle.Flat;
+            btnSiguiente.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnSiguiente.ForeColor = Color.White;
+            btnSiguiente.Location = new Point(214, 7);
+            btnSiguiente.Name = "btnSiguiente";
+            btnSiguiente.Size = new Size(23, 25);
+            btnSiguiente.TabIndex = 21;
+            btnSiguiente.Text = ">";
+            btnSiguiente.UseVisualStyleBackColor = true;
+            // 
+            // btnUltimo
+            // 
+            btnUltimo.Cursor = Cursors.Hand;
+            btnUltimo.FlatAppearance.BorderSize = 0;
+            btnUltimo.FlatStyle = FlatStyle.Flat;
+            btnUltimo.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnUltimo.ForeColor = Color.White;
+            btnUltimo.Location = new Point(237, 7);
+            btnUltimo.Name = "btnUltimo";
+            btnUltimo.Size = new Size(32, 25);
+            btnUltimo.TabIndex = 20;
+            btnUltimo.Text = ">>";
+            btnUltimo.UseVisualStyleBackColor = true;
+            // 
+            // btnAnterior
+            // 
+            btnAnterior.Cursor = Cursors.Hand;
+            btnAnterior.FlatAppearance.BorderSize = 0;
+            btnAnterior.FlatStyle = FlatStyle.Flat;
+            btnAnterior.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnAnterior.ForeColor = Color.White;
+            btnAnterior.Location = new Point(164, 7);
+            btnAnterior.Name = "btnAnterior";
+            btnAnterior.Size = new Size(23, 25);
+            btnAnterior.TabIndex = 19;
+            btnAnterior.Text = "<";
+            btnAnterior.UseVisualStyleBackColor = true;
+            // 
+            // btnPrimero
+            // 
+            btnPrimero.Cursor = Cursors.Hand;
+            btnPrimero.FlatAppearance.BorderSize = 0;
+            btnPrimero.FlatStyle = FlatStyle.Flat;
+            btnPrimero.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnPrimero.ForeColor = Color.White;
+            btnPrimero.Location = new Point(132, 7);
+            btnPrimero.Name = "btnPrimero";
+            btnPrimero.Size = new Size(32, 25);
+            btnPrimero.TabIndex = 18;
+            btnPrimero.Text = "<<";
+            btnPrimero.UseVisualStyleBackColor = true;
+            // 
+            // lblEntregasTotales
+            // 
+            lblEntregasTotales.AutoSize = true;
+            lblEntregasTotales.BackColor = Color.Transparent;
+            lblEntregasTotales.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblEntregasTotales.ForeColor = Color.White;
+            lblEntregasTotales.Location = new Point(400, 10);
+            lblEntregasTotales.Name = "lblEntregasTotales";
+            lblEntregasTotales.Size = new Size(115, 15);
+            lblEntregasTotales.TabIndex = 17;
+            lblEntregasTotales.Text = "Total de Entregas: 0";
+            // 
+            // lblPaginaActual
+            // 
+            lblPaginaActual.AutoSize = true;
+            lblPaginaActual.BackColor = Color.Transparent;
+            lblPaginaActual.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPaginaActual.ForeColor = Color.White;
+            lblPaginaActual.Location = new Point(282, 10);
+            lblPaginaActual.Name = "lblPaginaActual";
+            lblPaginaActual.Size = new Size(80, 15);
+            lblPaginaActual.TabIndex = 16;
+            lblPaginaActual.Text = "Página 1 de 1";
+            // 
+            // cbxRegistrosPorPagina
+            // 
+            cbxRegistrosPorPagina.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxRegistrosPorPagina.FormattingEnabled = true;
+            cbxRegistrosPorPagina.Location = new Point(53, 6);
+            cbxRegistrosPorPagina.Name = "cbxRegistrosPorPagina";
+            cbxRegistrosPorPagina.Size = new Size(65, 23);
+            cbxRegistrosPorPagina.TabIndex = 15;
+            // 
+            // lblShow
+            // 
+            lblShow.AutoSize = true;
+            lblShow.BackColor = Color.Transparent;
+            lblShow.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblShow.ForeColor = Color.White;
+            lblShow.Location = new Point(8, 10);
+            lblShow.Name = "lblShow";
+            lblShow.Size = new Size(38, 15);
+            lblShow.TabIndex = 14;
+            lblShow.Text = "Show";
             // 
             // FrmEntregasGarantia
             // 
@@ -417,6 +545,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(241, 245, 249);
             ClientSize = new Size(805, 590);
+            Controls.Add(pnlFooter);
             Controls.Add(dgvEntregas);
             Controls.Add(btnLimpiar);
             Controls.Add(btnConfirmar);
@@ -452,6 +581,8 @@
             ((System.ComponentModel.ISupportInitialize)pbxIcono).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudDiasGarantia).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvEntregas).EndInit();
+            pnlFooter.ResumeLayout(false);
+            pnlFooter.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -486,5 +617,14 @@
         private Button btnConfirmar;
         private Button btnLimpiar;
         private DataGridView dgvEntregas;
+        private Panel pnlFooter;
+        private Button btnSiguiente;
+        private Button btnUltimo;
+        private Button btnAnterior;
+        private Button btnPrimero;
+        public Label lblEntregasTotales;
+        public Label lblPaginaActual;
+        private ComboBox cbxRegistrosPorPagina;
+        public Label lblShow;
     }
 }
