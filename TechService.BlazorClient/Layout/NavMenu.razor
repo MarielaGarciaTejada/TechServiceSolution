@@ -20,11 +20,22 @@
                 <i class="bi bi-house-door-fill me-3 fs-5"></i> Inicio
             </NavLink>
         </div>
+
+        @if (Sesion.EstaAutenticado)
+        {
+            <div class="nav-item px-3">
+                <NavLink class="nav-link px-3" href="dashboard">
+                    <i class="bi bi-speedometer2 me-3 fs-5"></i> Dashboard
+                </NavLink>
+            </div>
+        }
+
         <div class="nav-item px-3">
             <NavLink class="nav-link px-3" href="tracking">
                 <i class="bi bi-broadcast me-3 fs-5"></i> Seguimiento en Vivo
             </NavLink>
         </div>
+
         <div class="nav-item px-3">
             <NavLink class="nav-link px-3" href="catalogo">
                 <i class="bi bi-tag-fill me-3 fs-5"></i> Catálogo & Tarifas
@@ -33,45 +44,55 @@
 
         @if (Sesion.EstaAutenticado)
         {
+
+            <div class="nav-item px-3">
+                <NavLink class="nav-link px-3" href="ventas">
+                    <i class="bi bi-cart-check-fill me-3 fs-5"></i> Punto de Venta
+                </NavLink>
+            </div>
+
             <div class="nav-item px-3">
                 <NavLink class="nav-link px-3" href="ordenes">
                     <i class="bi bi-clipboard-check-fill me-3 fs-5"></i> Órdenes
                 </NavLink>
             </div>
+
             <div class="nav-item px-3">
-                <NavLink class="nav-link px-3" href="clientes">
-                    <i class="bi bi-person-lines-fill me-3 fs-5"></i> Clientes
+                <NavLink class="nav-link px-3" href="historial-ventas">
+                    <i class="bi bi-receipt me-3 fs-5"></i> Historial Ventas
                 </NavLink>
             </div>
-            <div class="nav-item px-3">
-                <NavLink class="nav-link px-3" href="tecnicos">
-                    <i class="bi bi-wrench-adjustable-circle-fill me-3 fs-5"></i> Técnicos
-                </NavLink>
-            </div>
-            <div class="nav-item px-3">
-                <NavLink class="nav-link px-3" href="usuarios">
-                    <i class="bi bi-person-badge-fill me-3 fs-5"></i> Usuarios
-                </NavLink>
-            </div>
-            <div class="nav-item px-3">
-                <NavLink class="nav-link px-3" href="dashboard"><i class="bi bi-speedometer2 me-3 fs-5"></i> Dashboard</NavLink>
-            </div>
-            <div class="nav-item px-3">
-                <NavLink class="nav-link px-3" href="ventas"><i class="bi bi-cart-check-fill me-3 fs-5"></i> Punto de Venta</NavLink>
-            </div>
-            <div class="nav-item px-3">
-                <NavLink class="nav-link px-3" href="historial-ventas"><i class="bi bi-receipt me-3 fs-5"></i> Historial Ventas</NavLink>
-            </div>
+
             <div class="nav-item px-3">
                 <NavLink class="nav-link px-3" href="entregas-garantia">
                     <i class="bi bi-shield-check me-3 fs-5"></i> Entregas y Garantías
                 </NavLink>
             </div>
+
             <div class="nav-item px-3">
                 <NavLink class="nav-link px-3" href="catalogo-admin">
                     <i class="bi bi-box-seam-fill me-3 fs-5"></i> Catálogo Admin
                 </NavLink>
             </div>
+            
+            <div class="nav-item px-3">
+                <NavLink class="nav-link px-3" href="clientes">
+                    <i class="bi bi-person-lines-fill me-3 fs-5"></i> Clientes
+                </NavLink>
+            </div>
+
+            <div class="nav-item px-3">
+                <NavLink class="nav-link px-3" href="tecnicos">
+                    <i class="bi bi-wrench-adjustable-circle-fill me-3 fs-5"></i> Técnicos
+                </NavLink>
+            </div>
+
+            <div class="nav-item px-3">
+                <NavLink class="nav-link px-3" href="usuarios">
+                    <i class="bi bi-person-badge-fill me-3 fs-5"></i> Usuarios
+                </NavLink>
+            </div>
+            
             <div class="nav-item px-3 mt-2">
                 <a class="nav-link px-3 text-danger" href="javascript:void(0)" @onclick="Salir">
                     <i class="bi bi-box-arrow-right me-3 fs-5"></i> Salir (@Sesion.UsuarioActual?.NombreUsuario)
