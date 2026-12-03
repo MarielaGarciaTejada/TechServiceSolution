@@ -1,0 +1,33 @@
+package com.techservice.android.data.model
+
+data class OrdenDto(
+    val ordenId: Int,
+    val codigoTracking: String,
+    val clienteId: Int,
+    val clienteNombre: String? = null,
+    val clienteTelefono: String? = null,
+    val tecnicoId: Int? = null,
+    val tecnicoNombre: String? = null,
+    val tipoEquipoId: Int,
+    val tipoEquipoNombre: String = "",
+    val estadoId: Int,
+    val estadoNombre: String = "",
+    val prioridadId: Int,
+    val prioridadNombre: String = "",
+    val marcaModelo: String = "",
+    val numeroSerieImei: String = "",
+    val pinDesbloqueo: String? = null,
+    val ingresoEnciende: Boolean = false,
+    val ingresoPantallaRota: Boolean = false,
+    val ingresoMojado: Boolean = false,
+    val ingresoDejaCargador: Boolean = false,
+    val falloReportado: String = "",
+    val fechaIngreso: String? = null,
+    val fechaEntregaEstimada: String = "",
+    val checkRevisionPlaca: Boolean = false,
+    val checkCambioPieza: Boolean = false,
+    val checkPruebasEncendido: Boolean = false,
+    val observacionTecnico: String? = null,
+    val costoManoObra: Double = 0.0,
+    val presupuestoAprobadoCliente: Boolean = false
+)
