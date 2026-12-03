@@ -75,7 +75,7 @@ TechServiceSolution/
 
 Todos los endpoints están bajo `api/[controller]` y consumen/devuelven JSON:
 
-| Recurso | Verbos disponibles |
+| Recurso | Endpoints disponibles |
 |---|---|
 | `api/Clientes` | `GET`, `GET {id}`, `POST`, `PUT {id}`, `DELETE {id}` |
 | `api/Tecnicos` | `GET`, `GET {id}`, `POST`, `PUT {id}`, `DELETE {id}` |
