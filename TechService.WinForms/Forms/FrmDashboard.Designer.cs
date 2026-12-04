@@ -275,7 +275,7 @@ namespace TechService.WinForms.Forms
             lblTituloCard4.Name = "lblTituloCard4";
             lblTituloCard4.Size = new Size(219, 22);
             lblTituloCard4.TabIndex = 0;
-            lblTituloCard4.Text = "VENTAS REGISTRADAS";
+            lblTituloCard4.Text = "INGRESOS TOTALES";
             // 
             // pnlContenido
             // 

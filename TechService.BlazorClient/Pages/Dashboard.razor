@@ -74,7 +74,7 @@ else
             <div class="col-6 col-lg-3">
                 <div class="card text-white h-100 shadow-sm border-0" style="background:#0d6efd;">
                     <div class="card-body">
-                        <div class="small text-uppercase opacity-75">Total ventas</div>
+                        <div class="small text-uppercase opacity-75">Ingresos totales</div>
                         <div class="fs-2 fw-bold">RD$ @totalVentas.ToString("N2")</div>
                     </div>
                 </div>
@@ -194,7 +194,8 @@ else
             totalClientes = clientes.Count;
 
             var ventas = await Http.GetFromJsonAsync<List<VentaDto>>("api/ventas") ?? new();
-            totalVentas = ventas.Sum(v => v.TotalVenta);
+            var entregas = await Http.GetFromJsonAsync<List<EntregaGarantiaDto>>("api/entregasgarantia") ?? new();
+            totalVentas = ventas.Sum(v => v.TotalVenta) + entregas.Sum(e => e.TotalCobrado);
 
             stockBajo = await Http.GetFromJsonAsync<List<CatalogoItemDto>>("api/catalogo/stock-bajo") ?? new();
         }

@@ -70,10 +70,12 @@ namespace TechService.WinForms.Forms
                 var clientes = await _apiClient.ObtenerListaAsync<ClienteView>("api/clientes");
                 lblKpiClientes.Text = (clientes?.Count ?? 0).ToString();
 
-                // Cargar Ventas
+                // Cargar Ingresos Totales (Ventas POS + Entregas/Reparaciones)
                 var ventas = await _apiClient.ObtenerListaAsync<VentaDto>("api/ventas");
+                var entregas = await _apiClient.ObtenerListaAsync<EntregaGarantiaDto>("api/entregasgarantia");
                 decimal sumaVentas = ventas?.Sum(v => v.TotalVenta) ?? 0;
-                lblKpiVentas.Text = string.Format(CulturaRd, "RD$ {0:N2}", sumaVentas);
+                decimal sumaEntregas = entregas?.Sum(e => e.TotalCobrado) ?? 0;
+                lblKpiVentas.Text = string.Format(CulturaRd, "RD$ {0:N2}", sumaVentas + sumaEntregas);
 
                 // Cargar Alertas de Stock Bajo
                 var catalogo = await _apiClient.ObtenerListaAsync<CatalogoItemDto>("api/catalogo");
