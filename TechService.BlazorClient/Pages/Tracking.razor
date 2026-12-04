@@ -149,6 +149,49 @@
                     </div>
                 </div>
 
+                @if (EstaEsperandoAprobacion())
+                {
+                    <!-- Tarjeta de Aprobación del Cliente -->
+                    <div class="card shadow-sm border-warning mb-4">
+                        <div class="card-header bg-warning text-dark py-2 d-flex align-items-center">
+                            <i class="bi bi-exclamation-circle-fill me-2"></i>
+                            <h6 class="mb-0 fw-bold">Aprobación requerida del cliente</h6>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-3 text-secondary">
+                                El taller está esperando tu confirmación para continuar con la reparación de tu equipo.
+                            </p>
+
+                            @if (string.IsNullOrEmpty(resultadoAprobacion))
+                            {
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button class="btn btn-success fw-semibold px-4"
+                                            @onclick="() => ResponderAprobacion(true)"
+                                            disabled="@enviandoAprobacion">
+                                        <i class="bi bi-check-circle-fill me-1"></i>
+                                        @(enviandoAprobacion ? "Enviando..." : "Aprobar reparación")
+                                    </button>
+                                    <button class="btn btn-outline-danger fw-semibold px-4"
+                                            @onclick="() => ResponderAprobacion(false)"
+                                            disabled="@enviandoAprobacion">
+                                        <i class="bi bi-x-circle-fill me-1"></i>
+                                        No aprobar
+                                    </button>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert @(resultadoAprobacion == "Aprobado" ? "alert-success" : "alert-danger") py-2 mb-0 d-flex align-items-center justify-content-between">
+                                    <span>
+                                        <i class="bi @(resultadoAprobacion == "Aprobado" ? "bi-check-circle-fill" : "bi-x-circle-fill") me-2"></i>
+                                        Respuesta enviada al taller: <strong>@resultadoAprobacion</strong>.
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
                 <!-- Repuestos Asignados & Aprobación -->
                 <div class="card shadow-sm border-0 mb-4">
                     <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
@@ -280,7 +323,7 @@
                                              style="max-width: 80%; border-radius: 12px;">
                                             <div class="card-body p-2 px-3">
                                                 <div class="d-flex justify-content-between align-items-center mb-1">
-                                                    <small class="fw-bold @(esCliente ? "text-white-50" : "text-muted") me-2">@msg.Autor</small>
+                                                    <small class="fw-bold @(esCliente ? "text-white-50" : "text-muted") me-2">@(esCliente && msg.Autor.Equals("Cliente", StringComparison.OrdinalIgnoreCase) ? AutorCliente : msg.Autor)</small>
                                                     <small class="@(esCliente ? "text-white-50" : "text-muted")" style="font-size: 0.75rem;">
                                                         @msg.FechaHora.ToLocalTime().ToString("HH:mm")
                                                     </small>
@@ -327,11 +370,18 @@
     private List<OrdenRepuestoDto> repuestos = new();
     private List<MensajeChatDto> mensajesChat = new();
 
+    private string AutorCliente =>
+        !string.IsNullOrWhiteSpace(orden?.ClienteNombre)
+            ? $"Cliente - {orden.ClienteNombre}"
+            : "Cliente";
+
     private HubConnection? hubConnection;
     private bool estaConectado => hubConnection?.State == HubConnectionState.Connected;
 
     private string nuevoMensaje = string.Empty;
     private bool enviandoMensaje = false;
+    private bool enviandoAprobacion = false;
+    private string? resultadoAprobacion = null;
     private bool procesandoRepuesto = false;
 
     protected override async Task OnInitializedAsync()
@@ -369,6 +419,7 @@
 
         cargando = true;
         mensajeError = string.Empty;
+        resultadoAprobacion = null;
 
         try
         {
@@ -470,6 +521,7 @@
             {
                 estadoMostrado = cambio.NuevoEstado;
                 orden.EstadoNombre = cambio.NuevoEstado;
+                resultadoAprobacion = null;
                 mensajesChat.Add(new MensajeChatDto(
                     orden.CodigoTracking, 
                     "Sistema", 
@@ -501,13 +553,13 @@
             {
                 OrdenId = orden.OrdenId,
                 Origen = "Cliente",
-                Autor = "Cliente",
+                Autor = AutorCliente,
                 Mensaje = mensajeTexto,
                 FechaHora = DateTime.UtcNow
             };
             await Http.PostAsJsonAsync("api/historialordeneventos", nuevoEvento);
 
-            await hubConnection.SendAsync("EnviarMensajeOrden", orden.CodigoTracking, "Cliente", mensajeTexto, "Cliente");
+            await hubConnection.SendAsync("EnviarMensajeOrden", orden.CodigoTracking, AutorCliente, mensajeTexto, "Cliente");
         }
         catch (Exception ex)
         {
@@ -517,6 +569,64 @@
         {
             enviandoMensaje = false;
         }
+    }
+
+    private async Task ResponderAprobacion(bool aprobado)
+    {
+        if (orden == null || enviandoAprobacion)
+            return;
+
+        enviandoAprobacion = true;
+        mensajeError = string.Empty;
+
+        var mensajeTexto = aprobado
+            ? "Aprobado: Autorizo continuar con la reparación."
+            : "No aprobado: Por el momento no autorizo continuar con la reparación.";
+
+        try
+        {
+            var nuevoEvento = new
+            {
+                OrdenId = orden.OrdenId,
+                Origen = "Cliente",
+                Autor = AutorCliente,
+                Mensaje = mensajeTexto,
+                FechaHora = DateTime.UtcNow
+            };
+
+            var response = await Http.PostAsJsonAsync("api/historialordeneventos", nuevoEvento);
+            if (!response.IsSuccessStatusCode)
+            {
+                mensajeError = "No se pudo registrar tu respuesta en el historial.";
+                return;
+            }
+
+            if (hubConnection != null && estaConectado)
+            {
+                await hubConnection.SendAsync("EnviarMensajeOrden", orden.CodigoTracking, AutorCliente, mensajeTexto, "Cliente");
+            }
+            else
+            {
+                mensajesChat.Add(new MensajeChatDto(orden.CodigoTracking, AutorCliente, mensajeTexto, "Cliente", DateTime.UtcNow));
+            }
+
+            resultadoAprobacion = aprobado ? "Aprobado" : "No aprobado";
+        }
+        catch (Exception ex)
+        {
+            mensajeError = $"Error al enviar tu respuesta: {ex.Message}";
+        }
+        finally
+        {
+            enviandoAprobacion = false;
+        }
+    }
+
+    private bool EstaEsperandoAprobacion()
+    {
+        if (orden == null) return false;
+        var estado = estadoMostrado.ToLowerInvariant();
+        return estado.Contains("esperando") || estado.Contains("aprobacion") || estado.Contains("aprobación");
     }
 
     private async Task AprobarRepuesto(OrdenRepuestoDto rep)
@@ -532,12 +642,23 @@
 
             if (response.IsSuccessStatusCode)
             {
+                var mensajeRepuesto = $"He aprobado el repuesto: {rep.NombreItem ?? $"Item #{rep.ItemId}"}";
+                var nuevoEvento = new
+                {
+                    OrdenId = orden.OrdenId,
+                    Origen = "Cliente",
+                    Autor = AutorCliente,
+                    Mensaje = mensajeRepuesto,
+                    FechaHora = DateTime.UtcNow
+                };
+                await Http.PostAsJsonAsync("api/historialordeneventos", nuevoEvento);
+
                 if (hubConnection != null && estaConectado)
                 {
                     await hubConnection.SendAsync("EnviarMensajeOrden", 
                         orden.CodigoTracking, 
-                        "Cliente", 
-                        $"He aprobado el repuesto: {rep.NombreItem ?? $"Item #{rep.ItemId}"}", 
+                        AutorCliente, 
+                        mensajeRepuesto, 
                         "Cliente");
                 }
             }
