@@ -113,44 +113,65 @@ namespace TechService.WinForms.Forms
             }
         }
 
-        private void btnDashboard_Click(object sender, EventArgs e)
+        private void ActivarBotonMenu(Button botonActivo)
         {
-            OpenChildForm(new FrmDashboard());
-
-            SetButtonColors(btnDashboard, ColorActivo);
+            SetButtonColors(btnDashboard, ColorInactivo);
             SetButtonColors(btnRecepcion, ColorInactivo);
             SetButtonColors(btnVentas, ColorInactivo);
             SetButtonColors(btnClientes, ColorInactivo);
+            SetButtonColors(btnOrdenRepuestos, ColorInactivo);
+            SetButtonColors(btnEntregasGarantia, ColorInactivo);
+            SetButtonColors(btnHistorial, ColorInactivo);
+            SetButtonColors(btnHistorialVentas, ColorInactivo);
+            SetButtonColors(botonActivo, ColorActivo);
+        }
+
+        private void btnDashboard_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new FrmDashboard());
+            ActivarBotonMenu(btnDashboard);
         }
 
         private void btnRecepcion_Click(object sender, EventArgs e)
         {
             OpenChildForm(new FrmRecepcion());
-            SetButtonColors(btnRecepcion, ColorActivo);
-
-            SetButtonColors(btnDashboard, ColorInactivo);
-            SetButtonColors(btnVentas, ColorInactivo);
-            SetButtonColors(btnClientes, ColorInactivo);
+            ActivarBotonMenu(btnRecepcion);
         }
 
         private void btnVentas_Click(object sender, EventArgs e)
         {
             OpenChildForm(new FrmVentas());
-            SetButtonColors(btnVentas, ColorActivo);
-
-            SetButtonColors(btnDashboard, ColorInactivo);
-            SetButtonColors(btnRecepcion, ColorInactivo);
-            SetButtonColors(btnClientes, ColorInactivo);
+            ActivarBotonMenu(btnVentas);
         }
 
         private void btnClientes_Click(object sender, EventArgs e)
         {
             OpenChildForm(new FrmClientes());
-            SetButtonColors(btnClientes, ColorActivo);
+            ActivarBotonMenu(btnClientes);
+        }
 
-            SetButtonColors(btnDashboard, ColorInactivo);
-            SetButtonColors(btnRecepcion, ColorInactivo);
-            SetButtonColors(btnVentas, ColorInactivo);
+        private void btnOrdenRepuestos_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new FrmOrdenRepuestos());
+            ActivarBotonMenu(btnOrdenRepuestos);
+        }
+
+        private void btnEntregasGarantia_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new FrmEntregasGarantia());
+            ActivarBotonMenu(btnEntregasGarantia);
+        }
+
+        private void btnHistorial_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new FrmHistorial());
+            ActivarBotonMenu(btnHistorial);
+        }
+
+        private void btnHistorialVentas_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new FrmHistorialVentas());
+            ActivarBotonMenu(btnHistorialVentas);
         }
 
         private void btnSalir_Click(object sender, EventArgs e)
