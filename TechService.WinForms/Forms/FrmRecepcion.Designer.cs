@@ -49,6 +49,8 @@
             txtMarcaModelo = new TextBox();
             lblTipoDispositivo = new Label();
             cbTipoEquipo = new ComboBox();
+            lblTecnico = new Label();
+            cbTecnicos = new ComboBox();
             lblFalloReportado = new Label();
             lblSerieImei = new Label();
             lblPinPatron = new Label();
@@ -125,6 +127,8 @@
             pnlCentral.Controls.Add(txtMarcaModelo);
             pnlCentral.Controls.Add(lblTipoDispositivo);
             pnlCentral.Controls.Add(cbTipoEquipo);
+            pnlCentral.Controls.Add(lblTecnico);
+            pnlCentral.Controls.Add(cbTecnicos);
             pnlCentral.Controls.Add(lblFalloReportado);
             pnlCentral.Controls.Add(lblSerieImei);
             pnlCentral.Controls.Add(lblPinPatron);
@@ -146,7 +150,7 @@
             btnRegistrar.FlatStyle = FlatStyle.Flat;
             btnRegistrar.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnRegistrar.ForeColor = Color.White;
-            btnRegistrar.Location = new Point(401, 521);
+            btnRegistrar.Location = new Point(401, 545);
             btnRegistrar.Name = "btnRegistrar";
             btnRegistrar.Size = new Size(377, 48);
             btnRegistrar.TabIndex = 142;
@@ -159,7 +163,7 @@
             lblTrackingGenerado.BackColor = Color.Transparent;
             lblTrackingGenerado.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTrackingGenerado.ForeColor = Color.FromArgb(5, 8, 100);
-            lblTrackingGenerado.Location = new Point(412, 478);
+            lblTrackingGenerado.Location = new Point(412, 508);
             lblTrackingGenerado.Name = "lblTrackingGenerado";
             lblTrackingGenerado.Size = new Size(206, 17);
             lblTrackingGenerado.TabIndex = 141;
@@ -169,7 +173,7 @@
             // 
             numManoObra.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             numManoObra.DecimalPlaces = 2;
-            numManoObra.Location = new Point(411, 442);
+            numManoObra.Location = new Point(411, 472);
             numManoObra.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             numManoObra.Name = "numManoObra";
             numManoObra.Size = new Size(174, 23);
@@ -179,7 +183,7 @@
             // 
             groupChecklist.Controls.Add(flowLayoutPanel1);
             groupChecklist.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            groupChecklist.Location = new Point(320, 266);
+            groupChecklist.Location = new Point(320, 296);
             groupChecklist.Name = "groupChecklist";
             groupChecklist.Size = new Size(247, 147);
             groupChecklist.TabIndex = 139;
@@ -243,7 +247,7 @@
             // 
             txtFallo.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtFallo.Font = new Font("Segoe UI", 9.75F);
-            txtFallo.Location = new Point(315, 190);
+            txtFallo.Location = new Point(315, 225);
             txtFallo.Multiline = true;
             txtFallo.Name = "txtFallo";
             txtFallo.Size = new Size(349, 55);
@@ -253,7 +257,7 @@
             // 
             txtPin.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtPin.Font = new Font("Segoe UI", 9.75F);
-            txtPin.Location = new Point(314, 156);
+            txtPin.Location = new Point(314, 191);
             txtPin.Name = "txtPin";
             txtPin.Size = new Size(349, 25);
             txtPin.TabIndex = 137;
@@ -262,7 +266,7 @@
             // 
             txtSerialImei.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtSerialImei.Font = new Font("Segoe UI", 9.75F);
-            txtSerialImei.Location = new Point(313, 123);
+            txtSerialImei.Location = new Point(313, 158);
             txtSerialImei.Name = "txtSerialImei";
             txtSerialImei.Size = new Size(349, 25);
             txtSerialImei.TabIndex = 136;
@@ -271,10 +275,33 @@
             // 
             txtMarcaModelo.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtMarcaModelo.Font = new Font("Segoe UI", 9.75F);
-            txtMarcaModelo.Location = new Point(313, 85);
+            txtMarcaModelo.Location = new Point(313, 120);
             txtMarcaModelo.Name = "txtMarcaModelo";
             txtMarcaModelo.Size = new Size(349, 25);
             txtMarcaModelo.TabIndex = 135;
+            // 
+            // lblTecnico
+            // 
+            lblTecnico.AutoSize = true;
+            lblTecnico.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblTecnico.ForeColor = Color.Black;
+            lblTecnico.Location = new Point(125, 91);
+            lblTecnico.Name = "lblTecnico";
+            lblTecnico.Size = new Size(146, 21);
+            lblTecnico.TabIndex = 144;
+            lblTecnico.Text = "Técnico Asignado:";
+            // 
+            // cbTecnicos
+            // 
+            cbTecnicos.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            cbTecnicos.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbTecnicos.Enabled = false;
+            cbTecnicos.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cbTecnicos.FormattingEnabled = true;
+            cbTecnicos.Location = new Point(313, 86);
+            cbTecnicos.Name = "cbTecnicos";
+            cbTecnicos.Size = new Size(349, 25);
+            cbTecnicos.TabIndex = 143;
             // 
             // lblTipoDispositivo
             // 
@@ -303,7 +330,7 @@
             lblFalloReportado.AutoSize = true;
             lblFalloReportado.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblFalloReportado.ForeColor = Color.Black;
-            lblFalloReportado.Location = new Point(126, 190);
+            lblFalloReportado.Location = new Point(126, 225);
             lblFalloReportado.Name = "lblFalloReportado";
             lblFalloReportado.Size = new Size(135, 21);
             lblFalloReportado.TabIndex = 132;
@@ -314,7 +341,7 @@
             lblSerieImei.AutoSize = true;
             lblSerieImei.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblSerieImei.ForeColor = Color.Black;
-            lblSerieImei.Location = new Point(126, 124);
+            lblSerieImei.Location = new Point(126, 159);
             lblSerieImei.Name = "lblSerieImei";
             lblSerieImei.Size = new Size(101, 21);
             lblSerieImei.TabIndex = 131;
@@ -325,7 +352,7 @@
             lblPinPatron.AutoSize = true;
             lblPinPatron.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblPinPatron.ForeColor = Color.Black;
-            lblPinPatron.Location = new Point(126, 158);
+            lblPinPatron.Location = new Point(126, 193);
             lblPinPatron.Name = "lblPinPatron";
             lblPinPatron.Size = new Size(111, 21);
             lblPinPatron.TabIndex = 130;
@@ -336,7 +363,7 @@
             lblEstimado.AutoSize = true;
             lblEstimado.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblEstimado.ForeColor = Color.Black;
-            lblEstimado.Location = new Point(126, 439);
+            lblEstimado.Location = new Point(126, 469);
             lblEstimado.Name = "lblEstimado";
             lblEstimado.Size = new Size(273, 25);
             lblEstimado.TabIndex = 129;
@@ -347,7 +374,7 @@
             lblMarcaModelo.AutoSize = true;
             lblMarcaModelo.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblMarcaModelo.ForeColor = Color.Black;
-            lblMarcaModelo.Location = new Point(126, 90);
+            lblMarcaModelo.Location = new Point(126, 125);
             lblMarcaModelo.Name = "lblMarcaModelo";
             lblMarcaModelo.Size = new Size(137, 21);
             lblMarcaModelo.TabIndex = 128;
@@ -413,6 +440,8 @@
         private Label lblMarcaModelo;
         private Label lblTipoDispositivo;
         public ComboBox cbTipoEquipo;
+        private Label lblTecnico;
+        public ComboBox cbTecnicos;
         public TextBox txtFallo;
         public TextBox txtPin;
         public TextBox txtSerialImei;

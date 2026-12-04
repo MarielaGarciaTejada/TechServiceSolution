@@ -14,7 +14,13 @@ namespace TechService.WinForms.Forms
         private readonly TallerApiClient apiClient = new();
         private List<ClienteView> listaClientes = new();
         private List<TipoEquipoView> listaTiposEquipo = new();
+        private List<TecnicoView> listaTecnicos = new();
         private string? codigoTicketActual = null;
+
+        private sealed record TecnicoComboItem(int TecnicoId, string Texto)
+        {
+            public override string ToString() => Texto;
+        }
 
         private readonly Color ColorBotonHabilitado = Color.FromArgb(5, 8, 100);
         private readonly Color ColorBotonDeshabilitado = Color.FromArgb(180, 185, 200);
@@ -31,7 +37,11 @@ namespace TechService.WinForms.Forms
             this.Load += FrmRecepcion_Load;
             this.btnRegistrar.Click += btnRegistrar_Click;
             this.cbClientes.SelectedIndexChanged += (s, e) => ActualizarEstadoTicketYRegistro();
-            this.cbTipoEquipo.SelectedIndexChanged += (s, e) => ActualizarEstadoTicketYRegistro();
+            this.cbTipoEquipo.SelectedIndexChanged += (s, e) =>
+            {
+                ActualizarTecnicosPorTipoEquipo();
+                ActualizarEstadoTicketYRegistro();
+            };
         }
 
         private async void FrmRecepcion_Load(object? sender, EventArgs e)
@@ -153,6 +163,68 @@ namespace TechService.WinForms.Forms
             {
                 cbTipoEquipo.SelectedIndex = 0;
             }
+
+            // 3. Cargar Técnicos activos desde la API
+            try
+            {
+                var tecnicosApi = await apiClient.ObtenerListaAsync<TecnicoView>("api/tecnicos");
+                if (IsDisposed || Disposing) return;
+                listaTecnicos = (tecnicosApi ?? new()).Where(t => t.Activo).ToList();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"[Error cargando técnicos]: {ex.Message}");
+                listaTecnicos = new();
+            }
+
+            ActualizarTecnicosPorTipoEquipo();
+        }
+
+        private void ActualizarTecnicosPorTipoEquipo()
+        {
+            var tecnicoPrevioId = (cbTecnicos.SelectedItem as TecnicoComboItem)?.TecnicoId ?? 0;
+
+            if (cbTipoEquipo.SelectedItem is not TipoEquipoView tipoSeleccionado || tipoSeleccionado.TipoEquipoId <= 0)
+            {
+                cbTecnicos.DataSource = new List<TecnicoComboItem>
+                {
+                    new(0, "-- Primero elija tipo de equipo --")
+                };
+                cbTecnicos.DisplayMember = nameof(TecnicoComboItem.Texto);
+                cbTecnicos.ValueMember = nameof(TecnicoComboItem.TecnicoId);
+                cbTecnicos.SelectedIndex = 0;
+                cbTecnicos.Enabled = false;
+                return;
+            }
+
+            List<TecnicoView> filtrados;
+            if (string.IsNullOrWhiteSpace(tipoSeleccionado.Nombre)
+                || tipoSeleccionado.Nombre.Equals("Universal", StringComparison.OrdinalIgnoreCase))
+            {
+                filtrados = listaTecnicos;
+            }
+            else
+            {
+                var coincidentes = listaTecnicos
+                    .Where(t => !string.IsNullOrWhiteSpace(t.Especialidad)
+                        && (t.Especialidad.Contains(tipoSeleccionado.Nombre, StringComparison.OrdinalIgnoreCase)
+                            || t.Especialidad.Contains("General", StringComparison.OrdinalIgnoreCase)))
+                    .ToList();
+
+                filtrados = coincidentes.Count > 0 ? coincidentes : listaTecnicos;
+            }
+
+            var opciones = new List<TecnicoComboItem> { new(0, "-- Sin asignar --") };
+            opciones.AddRange(filtrados.Select(t => new TecnicoComboItem(t.TecnicoId, $"{t.Nombre} ({t.Especialidad})")));
+
+            cbTecnicos.DataSource = null;
+            cbTecnicos.DisplayMember = nameof(TecnicoComboItem.Texto);
+            cbTecnicos.ValueMember = nameof(TecnicoComboItem.TecnicoId);
+            cbTecnicos.DataSource = opciones;
+            cbTecnicos.Enabled = true;
+
+            var idxPrevio = opciones.FindIndex(o => o.TecnicoId == tecnicoPrevioId && tecnicoPrevioId > 0);
+            cbTecnicos.SelectedIndex = idxPrevio >= 0 ? idxPrevio : 0;
         }
 
         private List<TipoEquipoView> ObtenerTiposEquipoRespaldo() =>
@@ -215,12 +287,16 @@ namespace TechService.WinForms.Forms
             try
             {
                 var codigoGenerado = codigoTicketActual ?? GenerarCodigoTrackingSugerido();
+                var tecnicoSeleccionado = cbTecnicos.SelectedItem as TecnicoComboItem;
+                int? tecnicoId = tecnicoSeleccionado != null && tecnicoSeleccionado.TecnicoId > 0
+                    ? tecnicoSeleccionado.TecnicoId
+                    : null;
 
                 var nuevaOrden = new OrdenRecepcionView
                 {
                     CodigoTracking = codigoGenerado,
                     ClienteId = clienteSeleccionado.ClienteId,
-                    TecnicoId = null, // Se asignará en taller
+                    TecnicoId = tecnicoId,
                     TipoEquipoId = tipoSeleccionado.TipoEquipoId,
                     EstadoId = 1, // 1 = Recibido
                     PrioridadId = 1, // 1 = Normal
@@ -246,10 +322,13 @@ namespace TechService.WinForms.Forms
                     lblTrackingGenerado.Text = $"Ticket Emitido: {codigoGenerado}";
                     lblTrackingGenerado.Visible = true;
 
+                    var textoTecnico = tecnicoId.HasValue ? tecnicoSeleccionado!.Texto : "Sin asignar";
+
                     MessageBox.Show(
                         $"¡Orden de recepción registrada exitosamente!\n\n" +
                         $"• Ticket / Tracking: {codigoGenerado}\n" +
                         $"• Cliente: {clienteSeleccionado.Nombre}\n" +
+                        $"• Técnico Asignado: {textoTecnico}\n" +
                         $"• Dispositivo: {nuevaOrden.MarcaModelo}\n" +
                         $"• Mano de Obra Estimada: RD$ {nuevaOrden.CostoManoObra:N2}\n\n" +
                         $"El cliente puede seguir el avance de su reparación en tiempo real desde el portal web con este código de tracking.",
