@@ -9,6 +9,7 @@ Sistema multiplataforma en **Clean Architecture (.NET 10 + Kotlin)** para la ges
 ![SignalR](https://img.shields.io/badge/Real--Time-SignalR-10B981)
 ![Azure SQL](https://img.shields.io/badge/Azure-SQL%20Database-0078D4?logo=microsoftazure&logoColor=white)
 ![Build Solution](https://github.com/MarielaGarciaTejada/TechServiceSolution/actions/workflows/dotnet.yml/badge.svg)
+[![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=TesisEnel_UASD_TechServiceSolution_2026_03&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=TesisEnel_UASD_TechServiceSolution_2026_03)
 
 ---
 
@@ -292,6 +293,10 @@ Para la app móvil, abre la carpeta `TechService.Android/` en **Android Studio**
 - **GitHub Actions ([`.github/workflows/dotnet.yml`](./.github/workflows/dotnet.yml)):** en cada `push` o `pull_request` ejecuta dos jobs en paralelo:
   - **`.NET` (`windows-latest`):** restaura, compila en `Release` los 7 proyectos, ejecuta las 54 pruebas xUnit, corre análisis en SonarCloud y publica `.NET test results`.
   - **`Android` (`ubuntu-latest`):** configura JDK 21, compila `TechService.Android`, ejecuta las 26 pruebas unitarias JUnit (`./gradlew testDebugUnitTest`) y publica `Android JUnit test results`.
+
+- **Calidad de código (SonarCloud):** [Ver análisis público en SonarCloud](https://sonarcloud.io/summary/new_code?id=TesisEnel_UASD_TechServiceSolution_2026_03)
+
+[![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=TesisEnel_UASD_TechServiceSolution_2026_03)](https://sonarcloud.io/summary/new_code?id=TesisEnel_UASD_TechServiceSolution_2026_03)
 
 ---
 
